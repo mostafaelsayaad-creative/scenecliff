@@ -6,7 +6,7 @@
 <meta name="description" content="SceneCliff. Short, vertical drama series. One scene changes everything.">
 <meta name="theme-color" content="#0f0f0f">
 <meta property="og:title" content="SceneCliff · One scene changes everything.">
-<meta property="og:description" content="Short, vertical drama series. Six originals, every first episode free.">
+<meta property="og:description" content="Short, vertical drama series. Every first episode is free.">
 <meta property="og:image" content="https://mostafaelsayaad-creative.github.io/scenecliff/thumb.jpg">
 <meta property="og:url" content="https://mostafaelsayaad-creative.github.io/scenecliff/">
 <meta property="og:type" content="website">
@@ -195,7 +195,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 
 .stat3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(36px,5vw,64px)}
 .stat3 div{background:var(--bg);padding:22px}
-.stat3 b{display:block;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat3 b{display:block;white-space:nowrap;font-size:clamp(28px,3vw,42px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat3 span{color:var(--mut);font-size:14px}
 @media(max-width:700px){.stat3{grid-template-columns:1fr 1fr}}
 
@@ -368,9 +368,9 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100;background:#fff;color:var(--dk);padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap}
 .tour{position:fixed;z-index:95;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:max(20px,env(safe-area-inset-left,0px));width:min(380px,calc(100vw - 40px));background:var(--ww);color:var(--dk);border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:grid;gap:10px;animation:fade .3s}
 .tour .tp{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b6b6b;font-weight:700}
-.tour .dots{display:flex;gap:4px}
-.tour .dots i{width:16px;height:3px;border-radius:2px;background:#d8d4cc}
-.tour .dots i.on{background:var(--co)}
+.tdots{display:flex;gap:4px}
+.tdots i{width:16px;height:3px;border-radius:2px;background:#d8d4cc}
+.tdots i.on{background:var(--co)}
 .tour h4{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em}
 .tour p{font-size:15px;color:#4a4a4a;line-height:1.5}
 .tour .r{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
@@ -408,7 +408,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .wall img{width:100%;height:100%;object-fit:cover}
 .wall button:nth-child(3n+2){transform:translateY(28px)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
-.kpis b{display:block;font-size:clamp(32px,3.6vw,52px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.kpis b{display:block;white-space:nowrap;font-size:clamp(28px,2.9vw,44px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
 .kpis span{font-size:14px;color:rgba(255,255,255,.66)}
 .inv h2{font-size:clamp(30px,3.4vw,48px);max-width:22ch}
 .inv .lead{font-size:18px;max-width:62ch;margin-top:14px}
@@ -631,10 +631,10 @@ brandLine:"One scene changes everything.",splashP:"Short, vertical drama series.
 nDiscover:"Discover",nScenes:"Scenes",nBrowse:"Browse",nList:"My List",nInv:"For investors",nInvS:"Investors",tourShort:"Tour",
 watchEp1:"Watch episode 1",watchTrailer:"Watch the trailer",resume:"Resume episode",details:"Series details",myList:"My List",inList:"In My List",trailer:"Trailer",episodes:"Episodes",episode:"Episode",ep:"EP",like:"Like",share:"Share",tapSound:"Tap for sound",
 outNow:"out now",written:"written",epsN:"episodes",each:"each",newTag:"NEW",brandTag:"Brand Original",bilTag:"EN · AR",
-continueH:"Continue watching",continueP:"Pick up exactly where the cliffhanger left you.",startH:"Start with episode one",startP:"Six originals. Every first episode is free.",picksH:"Editor’s picks",picksP:"Where we would start tonight.",scenesH:"Watch a scene",scenesP:"Hooks and trailers. Swipe to find a story.",openScenes:"Open Scenes",
+continueH:"Continue watching",continueP:"Pick up exactly where the cliffhanger left you.",startH:"Start with episode one",startP:"Every first episode is free.",picksH:"Editor’s picks",picksP:"Where we would start tonight.",scenesH:"Watch a scene",scenesP:"Hooks and trailers. Swipe to find a story.",openScenes:"Open Scenes",
 fantasyH:"Fantasy and romance",thrillerH:"Thrillers and revenge",
 brandEye:"Brand Originals",brandH:"The brand drives the plot.",brandP:"A Dubai revenge drama written so a product lives inside the story. Lucía cracks a can of Mai Dubai in every episode, and every ring-pull goes in the jar. Tap a can to drop one in.",jarL:"ring-pulls in the jar · target 10,000",brandNote:"Spec branded series. Mai Dubai is the example brand, not a commissioned campaign.",howBrands:"How brand series work",
-libOriginals:"original series",libWritten:"episodes written",libProduced:"episodes ready to watch",libMinutes:"minutes of finished drama",
+libOriginals:"formats planned for launch",libWritten:"seconds per episode, 9:16 vertical",libProduced:"languages from day one",libMinutes:"revenue streams in the product",
 foot1:"Investor preview · Demo build, December 2026",foot2:"Sample prices and a demo wallet. No real payments.",
 back:"Back",playEp:"Play",free:"Free",locked:"Locked",unlocked:"Unlocked",watched:"Watched",inProd:"Written · In production",
 moreWritten:n=>`${n} more episodes are written`,moreWrittenP:"Scripts are finished. These episodes are queued for production.",remindMe:"Remind me",reminded:"We’ll tell you",
@@ -653,19 +653,19 @@ weekly:"Weekly",monthly:"Monthly",yearly:"Yearly",perW:"/ week",perM:"/ month",p
 coinPacks:"Coin packs",
 toastList:"Added to My List",toastUnlist:"Removed from My List",toastCopied:"Link copied",toastCopyFail:"Copy the address from your browser bar",toastUnlocked:"Episode unlocked",toastPass:"SceneCliff Pass is on. Everything is unlocked.",toastCoins:"50 demo coins added",startPassV:"Start Pass",walletPV:"Coins unlock single episodes. The Pass unlocks everything.",topUpV:"Add 50 coins",toastCoinsV:"50 coins added",toastRemind:"We’ll tell you when it drops",toastReset:"Demo reset",
 tour:[
-["Welcome to SceneCliff","A home for short, vertical drama. This tour walks you through what a viewer feels in about two minutes. Everything you see is live."],
-["Every series opens on its hook","Key art, one line of story and one button. The hook plays on the right. The series rotate on their own."],
+["Welcome to SceneCliff","A home for short, vertical drama. The series inside are sample formats that show the kind of content we will launch with, 70 to 100 formats at launch. This tour walks you through what a viewer feels in about two minutes."],
+["Every series opens on its hook","Key art, one line of story and one button. The featured formats rotate on their own, the same way the full launch slate will."],
 ["One tap to the series","Logline, format and every episode. The first three are free, and finished scripts show what is coming next."],
 ["Vertical, full screen, one minute","Swipe or press the arrows to move between episodes. Like, save and share sit under the thumb."],
 ["Earn the cliffhanger","When an episode ends, the next one is already counting down. This card is where the binge is won."],
 ["Pay to keep going","From episode four, viewers unlock with coins, a short ad, or a Pass. All three revenue paths are working in this demo."],
 ["Scenes: discovery in a swipe","A vertical feed of hooks and trailers, the way audiences already find stories on social."],
 ["Brand Originals","Series written with a product inside the plot. A new revenue line that pays for production before launch."],
-["The business","Market, library, model and roadmap, plus the numbers from your own session today."]],
+["The business","Market, launch slate, revenue model and roadmap. A full marketing plan is ready to walk through with investors who intend to invest."]],
 tourOf:(a,b)=>`Step ${a} of ${b}`,next:"Next",prev:"Back",finish:"Finish",endTour:"End tour",
 /* investors */
-iEye:"For investors",iH:"Built for the one-minute habit.",iP:"SceneCliff is a streaming home for short, vertical drama series. Six originals are written, designed and directed in-house, and the platform you just used is the product.",
-iKpiNote:"Library figures are counted from the series in this demo.",
+iEye:"For investors",iH:"Built for the one-minute habit.",iP:"SceneCliff is a streaming home for short, vertical drama series. The series you can watch here are sample formats: examples of the tone, genre, pace and finish we are building. We plan to launch with 70 to 100 formats.",
+iKpiNote:"The titles in this demo are samples of the slate, not the full launch library.",
 mEye:"The market",mH:"Micro-drama is already a $20 billion business.",mP:"Media Partners Asia puts global micro-drama revenue at $20bn in 2026, up 24%. Outside China, dedicated apps grow faster, by about a third this year, toward $11bn in 2031.",
 mBig:"2026 global revenue",mChina:"China",mOut:"Outside China (apps)",m2031:"2031 forecast",
 eH:"Viewers give it more time than Netflix",eP:"Daily minutes per user on US mobile, Omdia analysis of Sensor Tower data.",
@@ -673,32 +673,32 @@ aiH:"The category went AI-native",aiP:"About 75% of new micro-drama listings out
 mkt:"Marketing eats the margin",mktP:"Outside China, about 56 cents of every dollar goes to marketing. Owned originals with hooks built for social, and brand-funded series, are how we plan to spend less of it.",
 srcs:"Sources",
 whyEye:"Why SceneCliff",whyH:"Originals with a producer’s finish.",
-why1:"Owned IP",why1p:"Six series and 170 episodes written by one studio. No licensing fees, and every title can travel to social, merchandise and adaptation.",
+why1:"Owned IP",why1p:"Every format is built in-house and owned outright. No licensing fees, and each title can travel to social, merchandise and adaptation.",
 why2:"AI-native, set-trained",why2p:"Fourteen years of real production decide what goes in each frame. AI makes it fast. Craft makes it watchable.",
 why3:"Bilingual from day one",why3p:"English and Arabic interface now, with One Wish Before Dawn written in both languages. A clear lane into Gulf and Arab audiences.",
 prodEye:"The product",prodH:"Everything in this demo works.",prodP:"Tap any feature to see it live.",
 f1:"Cliffhanger card",f1p:"Auto-plays the next episode with a countdown.",f2:"Coins, ads and Pass",f2p:"Three ways to unlock episode four onwards.",f3:"Scenes feed",f3p:"Vertical discovery of hooks and trailers.",f4:"Brand Originals",f4p:"Product placement written into the plot.",f5:"Continue watching",f5p:"Progress saved on every episode.",f6:"English and Arabic",f6p:"Full right-to-left interface in one tap.",
 bizEye:"Business model",bizH:"Four ways the library earns.",
 b1:"Pay per episode",b1p:"Episodes 1–3 free. Coins unlock the rest, one cliffhanger at a time.",b2:"SceneCliff Pass",b2p:"Weekly, monthly or yearly subscription for unlimited viewing.",b3:"Ad-supported unlocks",b3p:"A short ad unlocks one episode for viewers who won’t pay.",b4:"Brand Originals",b4p:"Brands fund a series with their product written into the story.",
-libEye:"The library",libH:"Six originals, written to the last episode.",
+libEye:"Sample formats",libH:"A first look at the kind of content we will launch with.",
 thSeries:"Series",thGenre:"Genre",thWritten:"Written",thReady:"Ready",thLen:"Episode length",thProgress:"Produced",total:"Total",
-roadEye:"Proposed roadmap",roadH:"From demo to season one.",
-r1:"Now",r1t:"Investor demo",r1l:["Six originals, 20 episodes and 6 trailers live","Web player with coins, ads and Pass","English and Arabic interface"],
-r2:"Next",r2t:"Season one",r2l:["Finish two lead titles to full seasons","iOS and Android apps","Arabic subtitles across the library"],
+roadEye:"Proposed roadmap",roadH:"From demo to launch.",
+r1:"Now",r1t:"Investor demo",r1l:["Sample formats with episodes and trailers to watch","Web player with coins, ads and Pass","English and Arabic interface"],
+r2:"Next",r2t:"Launch",r2l:["70 to 100 formats across drama, romance, thriller and fantasy","iOS and Android apps","Full marketing plan goes live"],
 r3:"Then",r3t:"Scale",r3l:["Arabic-language originals","Brand Originals program with Gulf brands","Partner creators on the same pipeline"],
 sessEye:"Your session",sessH:"What you did in this demo.",sessP:"Counted live in this browser, the same events a production analytics stack would track.",
 s1:"episodes started",s2:"minutes watched",s3:"cliffhangers shown",s4:"next episodes taken",s5:"unlocks and ads",resetDemo:"Reset demo",
-fEye:"The founder",fH:"Mostafa Elsayaad",fRole:"Creative film producer and AI creative director",fP:"Fourteen years of commercials, music videos, branded content and documentaries across the UAE, Saudi Arabia, Egypt and Lebanon. Every SceneCliff original is created, written and directed by him with AI.",portfolio:"See the portfolio",
-cH:"Let’s talk about season one.",cP:"Partnership, investment or a Brand Original: send a line and get a reply within one working day.",wa:"WhatsApp",email:"Email"
+fEye:"The founder",fH:"Mostafa Elsayaad",fRole:"Creative film producer and AI creative director",fP:"Fourteen years of commercials, music videos, branded content and documentaries across the UAE, Saudi Arabia, Egypt and Lebanon. The sample formats on SceneCliff are created, written and directed by him with AI.",portfolio:"See the portfolio",
+cH:"Let’s talk about the launch.",cP:"Investment, partnership or a Brand Original: send a line and get a reply within one working day.",gtmEye:"Go to market",gtmH:"A full marketing plan, ready to discuss.",gtmP:"We have a complete marketing plan for launch and growth. We share it in detail with investors who intend to invest.",gtm1:"Pre-launch",gtm1p:"Building the audience before day one.",gtm2:"Launch",gtm2p:"How the first 70 to 100 formats reach viewers.",gtm3:"Growth",gtm3p:"Acquisition, retention and the payback behind every viewer.",gtmCta:"Request the marketing plan",wa:"WhatsApp",email:"Email"
 },ar:{
 brandLine:"مشهد واحد كفيل بتغيير كل شيء.",splashP:"مسلسلات درامية قصيرة بصيغة عمودية. كل حلقة تنتهي حيث يجب أن تبدأ التالية.",startWatching:"ابدأ المشاهدة",investorTour:"جولة المستثمر",previewNote:"نسخة عرض للمستثمرين · محفظة تجريبية بلا مدفوعات حقيقية",
 nDiscover:"اكتشف",nScenes:"مشاهد",nBrowse:"تصفّح",nList:"قائمتي",nInv:"للمستثمرين",nInvS:"المستثمرون",tourShort:"الجولة",
 watchEp1:"شاهد الحلقة الأولى",watchTrailer:"شاهد الإعلان",resume:"تابع الحلقة",details:"تفاصيل المسلسل",myList:"قائمتي",inList:"في قائمتي",trailer:"الإعلان",episodes:"الحلقات",episode:"الحلقة",ep:"الحلقة",like:"إعجاب",share:"مشاركة",tapSound:"المس لتشغيل الصوت",
 outNow:"متاحة الآن",written:"مكتوبة",epsN:"حلقة",each:"للحلقة",newTag:"جديد",brandTag:"عمل لعلامة تجارية",bilTag:"عربي · إنجليزي",
-continueH:"تابع المشاهدة",continueP:"عُد إلى اللحظة التي توقّفت عندها بالضبط.",startH:"ابدأ من الحلقة الأولى",startP:"ستة أعمال أصلية، والحلقة الأولى من كل منها مجانية.",picksH:"اختيارات المحرّر",picksP:"من هنا نبدأ الليلة.",scenesH:"شاهد مشهداً",scenesP:"لحظات افتتاحية وإعلانات. مرّر لتجد قصتك.",openScenes:"افتح المشاهد",
+continueH:"تابع المشاهدة",continueP:"عُد إلى اللحظة التي توقّفت عندها بالضبط.",startH:"ابدأ من الحلقة الأولى",startP:"الحلقة الأولى من كل مسلسل مجانية.",picksH:"اختيارات المحرّر",picksP:"من هنا نبدأ الليلة.",scenesH:"شاهد مشهداً",scenesP:"لحظات افتتاحية وإعلانات. مرّر لتجد قصتك.",openScenes:"افتح المشاهد",
 fantasyH:"فانتازيا ورومانسية",thrillerH:"تشويق وانتقام",
 brandEye:"أعمال العلامات التجارية",brandH:"العلامة تقود الحبكة.",brandP:"دراما انتقام في دبي كُتبت ليعيش المنتج داخل القصة. في كل حلقة تفتح لوسيا علبة «ماي دبي»، وكل حلقة علبة تسقط في الجرة. المس علبة لتضيف واحدة.",jarL:"حلقة في الجرة · الهدف ١٠٬٠٠٠",brandNote:"مسلسل مقترح بعلامة تجارية، و«ماي دبي» فيه مثال توضيحي، وليس حملة بتكليف من العلامة.",howBrands:"كيف تعمل مسلسلات العلامات",
-libOriginals:"مسلسلات أصلية",libWritten:"حلقة مكتوبة",libProduced:"حلقة جاهزة للمشاهدة",libMinutes:"دقيقة من الدراما المنجزة",
+libOriginals:"فورمات مخطط لها عند الإطلاق",libWritten:"ثانية للحلقة، بصيغة عمودية 9:16",libProduced:"لغتان منذ اليوم الأول",libMinutes:"مصادر إيراد داخل المنتج",
 foot1:"نسخة عرض للمستثمرين · ديسمبر ٢٠٢٦",foot2:"أسعار توضيحية ومحفظة تجريبية، بلا مدفوعات حقيقية.",
 back:"رجوع",playEp:"تشغيل",free:"مجانية",locked:"مقفلة",unlocked:"مفتوحة",watched:"شوهدت",inProd:"مكتوبة · قيد الإنتاج",
 moreWritten:n=>`${n} حلقة أخرى مكتوبة`,moreWrittenP:"النصوص مكتملة، والحلقات في قائمة الإنتاج.",remindMe:"ذكّرني",reminded:"سنخبرك",
@@ -717,18 +717,18 @@ weekly:"أسبوعي",monthly:"شهري",yearly:"سنوي",perW:"/ أسبوع",p
 coinPacks:"باقات العملات",
 toastList:"أُضيف إلى قائمتي",toastUnlist:"أُزيل من قائمتي",toastCopied:"نُسخ الرابط",toastCopyFail:"انسخ الرابط من شريط المتصفح",toastUnlocked:"فُتحت الحلقة",toastPass:"الاشتراك مفعّل، وكل الحلقات مفتوحة.",toastCoins:"أُضيفت ٥٠ عملة تجريبية",startPassV:"فعّل الاشتراك",walletPV:"العملات تفتح حلقات منفردة، والاشتراك يفتح كل شيء.",topUpV:"أضف ٥٠ عملة",toastCoinsV:"أُضيفت ٥٠ عملة",toastRemind:"سنخبرك فور صدورها",toastReset:"أُعيد ضبط العرض",
 tour:[
-["أهلاً بك في SceneCliff","منصة للدراما القصيرة العمودية. تأخذك هذه الجولة خلال دقيقتين في تجربة المشاهد كما يعيشها. كل ما تراه يعمل فعلياً."],
-["كل مسلسل يبدأ بلحظته الأقوى","صورة رئيسية وسطر واحد من القصة وزر واحد. المشهد الافتتاحي يعمل بجانبها، والمسلسلات تتبدّل تلقائياً."],
+["أهلاً بك في SceneCliff","منصة للدراما القصيرة العمودية. المسلسلات هنا نماذج تُظهر نوع المحتوى الذي سننطلق به، من ٧٠ إلى ١٠٠ فورمات عند الإطلاق. تأخذك هذه الجولة خلال دقيقتين في تجربة المشاهد كما يعيشها."],
+["كل مسلسل يبدأ بلحظته الأقوى","صورة رئيسية وسطر واحد من القصة وزر واحد. الأعمال المميزة تتبدّل تلقائياً، كما سيحدث مع مكتبة الإطلاق كاملة."],
 ["لمسة واحدة إلى المسلسل","الفكرة والصيغة وكل الحلقات. الثلاث الأولى مجانية، والنصوص المكتملة تكشف ما هو قادم."],
 ["عمودي، بملء الشاشة، دقيقة واحدة","مرّر أو استخدم الأسهم للتنقل بين الحلقات. الإعجاب والحفظ والمشاركة تحت الإبهام."],
 ["النهاية المعلّقة تصنع الإدمان","حين تنتهي الحلقة تبدأ التالية بعدٍّ تنازلي. هذه البطاقة هي حيث تُكسب المشاهدة المتواصلة."],
 ["ادفع لتتابع","من الحلقة الرابعة يفتح المشاهد الحلقات بالعملات أو بإعلان قصير أو بالاشتراك. مسارات الإيراد الثلاثة تعمل في هذا العرض."],
 ["المشاهد: اكتشاف بتمريرة","موجز عمودي من اللحظات الافتتاحية والإعلانات، بالطريقة التي يكتشف بها الجمهور القصص على منصات التواصل."],
 ["أعمال العلامات التجارية","مسلسلات تُكتب والمنتج داخل الحبكة. مصدر دخل جديد يموّل الإنتاج قبل الإطلاق."],
-["نموذج العمل","السوق والمكتبة والنموذج وخارطة الطريق، إضافة إلى أرقام جلستك اليوم."]],
+["نموذج العمل","السوق ومحتوى الإطلاق ونموذج الإيراد وخارطة الطريق. ولدينا خطة تسويقية كاملة جاهزة للنقاش مع الجادّين في الاستثمار."]],
 tourOf:(a,b)=>`الخطوة ${a} من ${b}`,next:"التالي",prev:"السابق",finish:"إنهاء",endTour:"أنهِ الجولة",
-iEye:"للمستثمرين",iH:"صُمّمت لعادة الدقيقة الواحدة.",iP:"SceneCliff منصة بثّ للمسلسلات الدرامية القصيرة العمودية. ستة أعمال أصلية كُتبت وصُمّمت وأُخرجت داخلياً، والمنصة التي جرّبتها الآن هي المنتج نفسه.",
-iKpiNote:"أرقام المكتبة محسوبة من المسلسلات المعروضة في هذا العرض.",
+iEye:"للمستثمرين",iH:"صُمّمت لعادة الدقيقة الواحدة.",iP:"SceneCliff منصة بثّ للمسلسلات الدرامية القصيرة العمودية. المسلسلات التي تشاهدها هنا نماذج من الفورمات: أمثلة على النبرة والنوع والإيقاع ومستوى الإتقان الذي نبنيه. ونخطط لإطلاق المنصة بما بين ٧٠ و١٠٠ فورمات.",
+iKpiNote:"الأعمال في هذا العرض نماذج من المحتوى، وليست مكتبة الإطلاق الكاملة.",
 mEye:"السوق",mH:"الدراما المصغّرة صناعة بقيمة ٢٠ مليار دولار.",mP:"تقدّر Media Partners Asia إيرادات الدراما المصغّرة عالمياً بنحو ٢٠ مليار دولار في ٢٠٢٦، بنمو ٢٤٪. وخارج الصين تنمو التطبيقات المتخصصة أسرع، بنحو الثلث هذا العام، نحو ١١ مليار دولار في ٢٠٣١.",
 mBig:"إيرادات ٢٠٢٦ عالمياً",mChina:"الصين",mOut:"خارج الصين (التطبيقات)",m2031:"توقعات ٢٠٣١",
 eH:"المشاهدون يمنحونها وقتاً أطول من نتفليكس",eP:"دقائق المشاهدة اليومية لكل مستخدم على الهاتف في الولايات المتحدة، تحليل Omdia لبيانات Sensor Tower.",
@@ -736,23 +736,23 @@ aiH:"القطاع أصبح قائماً على الذكاء الاصطناعي",
 mkt:"التسويق يلتهم الهامش",mktP:"خارج الصين يذهب نحو ٥٦ سنتاً من كل دولار إلى التسويق. نخطط لخفض ذلك بأعمال أصلية نملكها، ولحظات افتتاحية مصمّمة لمنصات التواصل، ومسلسلات تموّلها العلامات.",
 srcs:"المصادر",
 whyEye:"لماذا SceneCliff",whyH:"أعمال أصلية بلمسة منتج محترف.",
-why1:"ملكية فكرية خاصة",why1p:"ستة مسلسلات و١٧٠ حلقة كتبها استوديو واحد. لا رسوم ترخيص، وكل عمل قابل للانتقال إلى التواصل الاجتماعي والمنتجات والاقتباس.",
+why1:"ملكية فكرية خاصة",why1p:"كل فورمات تُبنى داخلياً ونملكها بالكامل. لا رسوم ترخيص، وكل عمل قابل للانتقال إلى التواصل الاجتماعي والمنتجات والاقتباس.",
 why2:"ذكاء اصطناعي بخبرة الموقع",why2p:"أربعة عشر عاماً من الإنتاج الحقيقي تحدد ما يدخل كل كادر. الذكاء الاصطناعي يمنح السرعة، والحِرفة تمنح المتعة.",
 why3:"ثنائية اللغة منذ اليوم الأول",why3p:"واجهة عربية وإنجليزية الآن، و«أمنية قبل الفجر» مكتوب باللغتين. طريق واضح إلى جمهور الخليج والعالم العربي.",
 prodEye:"المنتج",prodH:"كل ما في هذا العرض يعمل.",prodP:"المس أي ميزة لتراها مباشرة.",
 f1:"بطاقة النهاية المعلّقة",f1p:"تشغّل الحلقة التالية تلقائياً بعدٍّ تنازلي.",f2:"العملات والإعلانات والاشتراك",f2p:"ثلاث طرق لفتح الحلقات من الرابعة فصاعداً.",f3:"موجز المشاهد",f3p:"اكتشاف عمودي للحظات الافتتاحية والإعلانات.",f4:"أعمال العلامات التجارية",f4p:"المنتج مكتوب داخل الحبكة.",f5:"تابع المشاهدة",f5p:"حفظ التقدّم في كل حلقة.",f6:"العربية والإنجليزية",f6p:"واجهة كاملة من اليمين إلى اليسار بلمسة.",
 bizEye:"نموذج العمل",bizH:"أربعة مصادر لإيراد المكتبة.",
 b1:"الدفع لكل حلقة",b1p:"الحلقات ١–٣ مجانية، والعملات تفتح البقية، نهايةً معلّقة تلو الأخرى.",b2:"اشتراك SceneCliff Pass",b2p:"اشتراك أسبوعي أو شهري أو سنوي لمشاهدة بلا حدود.",b3:"فتح مدعوم بالإعلانات",b3p:"إعلان قصير يفتح حلقة لمن لا يرغب في الدفع.",b4:"أعمال العلامات التجارية",b4p:"علامات تموّل مسلسلاً يُكتب منتجها داخل القصة.",
-libEye:"المكتبة",libH:"ستة أعمال أصلية مكتوبة حتى الحلقة الأخيرة.",
+libEye:"نماذج الفورمات",libH:"لمحة أولى عن نوع المحتوى الذي سننطلق به.",
 thSeries:"المسلسل",thGenre:"النوع",thWritten:"مكتوبة",thReady:"جاهزة",thLen:"مدة الحلقة",thProgress:"المُنتَج",total:"الإجمالي",
-roadEye:"خارطة طريق مقترحة",roadH:"من العرض إلى الموسم الأول.",
-r1:"الآن",r1t:"عرض المستثمرين",r1l:["ستة أعمال أصلية و٢٠ حلقة و٦ إعلانات متاحة","مشغّل ويب بالعملات والإعلانات والاشتراك","واجهة عربية وإنجليزية"],
-r2:"التالي",r2t:"الموسم الأول",r2l:["إكمال عملين رئيسيين إلى مواسم كاملة","تطبيقا iOS وAndroid","ترجمة عربية لكامل المكتبة"],
+roadEye:"خارطة طريق مقترحة",roadH:"من العرض إلى الإطلاق.",
+r1:"الآن",r1t:"عرض المستثمرين",r1l:["نماذج فورمات بحلقات وإعلانات قابلة للمشاهدة","مشغّل ويب بالعملات والإعلانات والاشتراك","واجهة عربية وإنجليزية"],
+r2:"التالي",r2t:"الإطلاق",r2l:["من ٧٠ إلى ١٠٠ فورمات في الدراما والرومانسية والتشويق والفانتازيا","تطبيقا iOS وAndroid","تنفيذ الخطة التسويقية الكاملة"],
 r3:"بعد ذلك",r3t:"التوسّع",r3l:["أعمال أصلية باللغة العربية","برنامج أعمال العلامات مع علامات خليجية","صنّاع محتوى شركاء على المنظومة نفسها"],
 sessEye:"جلستك",sessH:"ما فعلته في هذا العرض.",sessP:"أرقام تُحتسب مباشرة في هذا المتصفح، وهي الأحداث نفسها التي يتتبعها نظام تحليلات حقيقي.",
 s1:"حلقات بدأتها",s2:"دقائق مشاهدة",s3:"نهايات معلّقة ظهرت",s4:"حلقات تالية تابعتها",s5:"عمليات فتح وإعلانات",resetDemo:"إعادة ضبط العرض",
-fEye:"المؤسس",fH:"مصطفى الصياد",fRole:"منتج أفلام إبداعي ومدير إبداعي بالذكاء الاصطناعي",fP:"أربعة عشر عاماً من الإعلانات التلفزيونية والفيديو كليب والمحتوى المؤسسي والأفلام الوثائقية في الإمارات والسعودية ومصر ولبنان. كل عمل أصلي على SceneCliff من فكرته وكتابته وإخراجه بالذكاء الاصطناعي.",portfolio:"شاهد أعماله",
-cH:"لنتحدث عن الموسم الأول.",cP:"شراكة أو استثمار أو عمل لعلامتك التجارية: أرسل سطراً واحداً، والرد خلال يوم عمل.",wa:"واتساب",email:"البريد الإلكتروني"
+fEye:"المؤسس",fH:"مصطفى الصياد",fRole:"منتج أفلام إبداعي ومدير إبداعي بالذكاء الاصطناعي",fP:"أربعة عشر عاماً من الإعلانات التلفزيونية والفيديو كليب والمحتوى المؤسسي والأفلام الوثائقية في الإمارات والسعودية ومصر ولبنان. نماذج الفورمات على SceneCliff من فكرته وكتابته وإخراجه بالذكاء الاصطناعي.",portfolio:"شاهد أعماله",
+cH:"لنتحدث عن الإطلاق.",cP:"استثمار أو شراكة أو عمل لعلامتك التجارية: أرسل سطراً واحداً، والرد خلال يوم عمل.",gtmEye:"خطة الوصول إلى السوق",gtmH:"خطة تسويقية كاملة، جاهزة للنقاش.",gtmP:"لدينا خطة تسويقية متكاملة للإطلاق والنمو، نعرضها بالتفصيل على المستثمرين الجادّين في الاستثمار.",gtm1:"ما قبل الإطلاق",gtm1p:"بناء الجمهور قبل اليوم الأول.",gtm2:"الإطلاق",gtm2p:"كيف تصل أول ٧٠ إلى ١٠٠ فورمات إلى المشاهدين.",gtm3:"النمو",gtm3p:"الاستقطاب والاحتفاظ والعائد من كل مشاهد.",gtmCta:"اطلب الخطة التسويقية",wa:"واتساب",email:"البريد الإلكتروني"
 }};
 
 /* ---------- state ---------- */
@@ -823,7 +823,7 @@ function renderHome(){
   </section>
   <section class="sec">${rowHead(t("fantasyH"),lang==="ar"?"حلقات من عوالم السماء والتنانين والأهرامات.":"Episodes from sky kingdoms, dragons and pyramids.","rF")}<div class="row wrap" id="rF">${fan.flatMap(s=>s.eps.map(e=>epCard(s,e))).join("")}${fan.filter(s=>!s.eps.length).map(card).join("")}</div></section>
   <section class="sec">${rowHead(t("thrillerH"),lang==="ar"?"حلقات من لندن ونيويورك ودبي.":"Episodes from London, New York and Dubai.","rR")}<div class="row wrap" id="rR">${thr.flatMap(s=>s.eps.map(e=>epCard(s,e))).join("")}</div></section>
-  <div class="wrap io"><div class="stat3"><div><b>${LIB.series}</b><span>${t("libOriginals")}</span></div><div><b>${LIB.written}</b><span>${t("libWritten")}</span></div><div><b>${LIB.ready}</b><span>${t("libProduced")}</span></div><div><b>${LIB.min}</b><span>${t("libMinutes")}</span></div></div></div>
+  <div class="wrap io"><div class="stat3"><div><b><bdi dir="ltr">70–100</bdi></b><span>${t("libOriginals")}</span></div><div><b><bdi dir="ltr">60–120</bdi></b><span>${t("libWritten")}</span></div><div><b><bdi dir="ltr">EN · AR</bdi></b><span>${t("libProduced")}</span></div><div><b>4</b><span>${t("libMinutes")}</span></div></div></div>
   ${footer()}`;
   heroShow(heroI,true);
 }
@@ -925,9 +925,9 @@ function renderInv(){
   $("#v-investors").innerHTML=`
   <section class="band ihero">
     <div><span class="eyebrow" style="color:rgba(255,255,255,.6)">${t("iEye")}</span><h1>${t("iH")}</h1><p>${t("iP")}</p>
-      <div class="kpis"><div><b>${LIB.series}</b><span>${t("libOriginals")}</span></div><div><b>${LIB.written}</b><span>${t("libWritten")}</span></div><div><b>${LIB.ready}</b><span>${t("libProduced")}</span></div><div><b>${LIB.min}</b><span>${t("libMinutes")}</span></div></div>
+      <div class="kpis"><div><b><bdi dir="ltr">70–100</bdi></b><span>${t("libOriginals")}</span></div><div><b><bdi dir="ltr">60–120</bdi></b><span>${t("libWritten")}</span></div><div><b><bdi dir="ltr">EN · AR</bdi></b><span>${t("libProduced")}</span></div><div><b>4</b><span>${t("libMinutes")}</span></div></div>
       <p style="font-size:13px;margin-top:18px;color:rgba(255,255,255,.5)">${t("iKpiNote")}</p></div>
-    <div class="wall">${S.map(s=>`<button type="button" data-series="${s.id}" aria-label="${esc(fullTitle(s))}"><img src="${s.poster}" alt="" loading="lazy"></button>`).join("")}</div>
+    <div class="wall">${[...S.map(s=>[s.id,s.poster]),["sp","p/sp-ep2.jpg"],["ss","p/ss-ep5.jpg"],["td","p/td-ep4.jpg"]].map(([id,src])=>`<button type="button" data-series="${id}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>
   </section>
   <section class="band">
     <span class="eyebrow" style="color:var(--co)">${t("mEye")}</span><h2 style="margin-top:10px">${t("mH")}</h2><p class="lead mut">${t("mP")}</p>
@@ -958,8 +958,8 @@ function renderInv(){
   </section>
   <section class="band">
     <span class="eyebrow" style="color:var(--co)">${t("libEye")}</span><h2 style="margin-top:10px">${t("libH")}</h2>
-    <div class="tw"><table><thead><tr><th>${t("thSeries")}</th><th>${t("thGenre")}</th><th>${t("thWritten")}</th><th>${t("thReady")}</th><th>${t("thLen")}</th><th>${t("thProgress")}</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>${t("total")}</td><td></td><td class="num">${LIB.written}</td><td class="num">${LIB.ready}</td><td>${LIB.min} min</td><td></td></tr></tfoot></table></div>
-    <p class="src">* ${t("privateNote",2)}</p>
+    <div class="tw"><table><thead><tr><th>${t("thSeries")}</th><th>${t("thGenre")}</th><th>${t("thWritten")}</th><th>${t("thReady")}</th><th>${t("thLen")}</th><th>${t("thProgress")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="src">${t("iKpiNote")} · * ${t("privateNote",2)}</p>
   </section>
   <section class="band">
     <span class="eyebrow" style="color:var(--co)">${t("roadEye")}</span><h2 style="margin-top:10px">${t("roadH")}</h2>
@@ -968,6 +968,11 @@ function renderInv(){
   <section class="band">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px"><div><span class="eyebrow" style="color:var(--co)">${t("sessEye")}</span><h2 style="margin-top:10px">${t("sessH")}</h2><p class="lead mut">${t("sessP")}</p></div><button class="btn d sm" type="button" id="reset">${t("resetDemo")}</button></div>
     <div class="sess"><div><b>${st5.started}</b><span>${t("s1")}</span></div><div><b>${(st5.sec/60).toFixed(1)}</b><span>${t("s2")}</span></div><div><b>${st5.cliff}</b><span>${t("s3")}</span></div><div><b>${st5.cont}</b><span>${t("s4")}</span></div><div><b>${st5.unlock}</b><span>${t("s5")}</span></div></div>
+  </section>
+  <section class="band">
+    <span class="eyebrow" style="color:var(--co)">${t("gtmEye")}</span><h2 style="margin-top:10px">${t("gtmH")}</h2><p class="lead mut">${t("gtmP")}</p>
+    <div class="cols3">${[["gtm1","bell"],["gtm2","spark"],["gtm3","chart"]].map(([k,i])=>`<div class="panel"><div class="ico">${ic(i)}</div><h3>${t(k)}</h3><p>${t(k+"p")}</p></div>`).join("")}</div>
+    <a class="btn d" style="margin-top:24px;text-decoration:none" href="mailto:mostafa.elsayaad@gmail.com?subject=SceneCliff%20marketing%20plan">${t("gtmCta")}</a>
   </section>
   <section class="band founder">
     <div class="wall" style="grid-template-columns:repeat(3,minmax(0,1fr))">${["ss-ep1","sp-ep2","eb-ep2"].map(id=>`<button type="button" data-play="${id.slice(0,2)}-${id.slice(-1)}"><img src="p/${id}.jpg" alt="" loading="lazy"></button>`).join("")}</div>
@@ -1125,7 +1130,7 @@ const TOUR=[
 ()=>{go("home");setTimeout(()=>$("#brandBand")?.scrollIntoView({behavior:"smooth",block:"center"}),120)},
 ()=>go("investors")];
 function tourShow(i){if(!invm)setMode(true);tourI=i;const steps=T[lang].tour,[h,p]=steps[i];TOUR[i]();
-  $("#tour").innerHTML=`<div class="tour" role="dialog" aria-label="Tour"><div class="tp"><span>${t("tourOf",i+1,steps.length)}</span><span class="dots">${steps.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</span></div><h4>${esc(h)}</h4><p>${esc(p)}</p><div class="r"><button class="q" type="button" id="tEnd">${t("endTour")}</button><span style="display:flex;gap:8px">${i?`<button class="btn sm" style="background:#e8e4dc" type="button" id="tPrev">${t("prev")}</button>`:""}<button class="btn d sm" type="button" id="tNext">${i===steps.length-1?t("finish"):t("next")}</button></span></div></div>`;
+  $("#tour").innerHTML=`<div class="tour" role="dialog" aria-label="Tour"><div class="tp"><span>${t("tourOf",i+1,steps.length)}</span><span class="tdots">${steps.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</span></div><h4>${esc(h)}</h4><p>${esc(p)}</p><div class="r"><button class="q" type="button" id="tEnd">${t("endTour")}</button><span style="display:flex;gap:8px">${i?`<button class="btn sm" style="background:#e8e4dc" type="button" id="tPrev">${t("prev")}</button>`:""}<button class="btn d sm" type="button" id="tNext">${i===steps.length-1?t("finish"):t("next")}</button></span></div></div>`;
   $("#tEnd").onclick=tourEnd;$("#tNext").onclick=()=>i===steps.length-1?tourEnd():tourShow(i+1);const pv=$("#tPrev");if(pv)pv.onclick=()=>tourShow(i-1)}
 function tourEnd(){tourI=-1;$("#tour").innerHTML=""}
 $("#tourBtn").onclick=()=>tourShow(0);
