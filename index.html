@@ -178,6 +178,46 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .scn .ct span{font-size:14px;color:rgba(255,255,255,.8)}
 .scn .pl{position:absolute;top:14px;inset-inline-end:14px;z-index:1;width:44px;height:44px;border-radius:50%;background:rgba(14,13,17,.6);display:grid;place-items:center;backdrop-filter:blur(6px)}
 
+/* new releases: 3D cover flow */
+.cfs{position:relative;overflow:hidden;padding-bottom:8px}
+.cf{position:relative;height:calc(var(--cw)*16/9 + 96px);perspective:1500px;direction:ltr;touch-action:pan-y;user-select:none;outline:none;--cw:clamp(210px,18vw,270px)}
+.cf::before{content:"";position:absolute;inset:8% 12% 0;background:radial-gradient(closest-side,rgba(102,45,145,.32),rgba(239,61,35,.12) 55%,transparent);filter:blur(30px);z-index:0;pointer-events:none}
+.cfc{position:absolute;left:50%;top:14px;width:var(--cw);padding:9px 9px 0;border-radius:24px;background:rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 30px 60px rgba(0,0,0,.5);transform-origin:50% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;will-change:transform;text-align:center;color:#fff;cursor:pointer}
+.cfc.c:hover{transform-origin:50% 50%}
+.cfc.c{box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),0 40px 90px rgba(0,0,0,.65)}
+.cfp{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000 var(--bg) center/cover}
+.cfp::before{content:"";position:absolute;inset:-20px;background:inherit;filter:blur(22px) brightness(.45)}
+.cfp img,.cfp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cfp img.fit{object-fit:contain}
+.cfp video{opacity:0;transition:opacity .6s}
+.cfp video.on{opacity:1}
+.cfp .nb{position:absolute;top:10px;inset-inline-start:10px;z-index:2}
+.cft{display:grid;gap:2px;padding:11px 6px 13px}
+.cft b{font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cft small{font-size:12px;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfc.c .cft b{font-size:17px}
+[dir=rtl] .cfnow span{direction:rtl;text-align:right}
+.cfa{position:absolute;top:calc(50% + 34px);z-index:120;width:52px;height:52px;transform:translateY(-50%);opacity:.85}
+.cfa:hover{opacity:1}
+.cfa.l{left:max(5vw,16px)}.cfa.r{right:max(5vw,16px)}
+@media(hover:none),(max-width:700px){.cfa{display:none}}
+.cfbar{direction:ltr;position:relative;z-index:3;display:flex;align-items:center;gap:6px;width:min(780px,100%);margin:6px auto 0;padding:8px 10px;border-radius:99px;background:rgba(40,38,48,.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 40px rgba(0,0,0,.4)}
+.cfbar>button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.cfbar>button:hover{background:rgba(255,255,255,.1)}
+.cfbar>button svg{width:22px;height:22px}
+.cfnow{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 6px;border-radius:16px;background:rgba(0,0,0,.35);position:relative;overflow:hidden;margin:0 6px}
+.cfnow img{width:38px;height:52px;border-radius:7px;object-fit:cover;flex:none}
+.cfnow span{flex:1;min-width:0;display:grid;text-align:start}
+.cfnow b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfnow small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfnow .pill{height:36px;padding:0 14px;font-size:13px;flex:none}
+.cfprog{position:absolute;inset:auto 10px 3px;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.cfprog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--grad)}
+.cfprog i.run{animation:fill var(--cft,7s) linear forwards}
+.cfprog i.hold{animation-play-state:paused}
+.cfsep{width:1px;height:26px;background:rgba(255,255,255,.14);flex:none}
+@media(max-width:700px){.cf{--cw:clamp(170px,46vw,210px)}.cfx,.cfsep{display:none!important}.cfnow .pill span{display:none}.cfnow .pill{width:36px;padding:0}.cfbar{border-radius:22px;padding:6px}.cfbar>button{width:38px;height:38px}}
+
 /* new releases: poster shelf + hover preview */
 .nrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding-block:12px 18px;margin-block:-12px -10px;scrollbar-width:none;--nrh:clamp(260px,25vw,380px)}
 .nrow::-webkit-scrollbar{display:none}
@@ -545,6 +585,8 @@ tfoot td{font-weight:700;background:#f6f4fa}
 <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="fwd" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="rew" viewBox="0 0 24 24"><path d="M11 6.5v11L3.5 12zM20.5 6.5v11L13 12z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ffw" viewBox="0 0 24 24"><path d="M13 6.5v11l7.5-5.5zM3.5 6.5v11L11 12z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
@@ -718,7 +760,7 @@ brandLine:"One scene changes everything.",splashP:"Short, vertical drama series.
 nDiscover:"Discover",nScenes:"Scenes",nBrowse:"Browse",nList:"My List",nInv:"For investors",nInvS:"Investors",tourShort:"Tour",
 watchEp1:"Watch episode 1",watchTrailer:"Watch the trailer",resume:"Resume episode",details:"Series details",myList:"My List",inList:"In My List",trailer:"Trailer",episodes:"Episodes",episode:"Episode",ep:"EP",like:"Like",share:"Share",tapSound:"Tap for sound",
 outNow:"out now",written:"written",epsN:"episodes",each:"each",newTag:"NEW",brandTag:"Brand Original",bilTag:"EN · AR",
-nrH:"New releases",nrP:"Hover a poster for the story. Open it for every episode.",nrPt:"Tap a poster to open the show and its episodes.",nrMore:n=>`+${n} written`,nrOpen:"Open the show",continueH:"Continue watching",continueP:"Pick up exactly where the cliffhanger left you.",startH:"Start with episode one",startP:"Every first episode is free.",picksH:"Editor’s picks",picksP:"Where we would start tonight.",scenesH:"Watch a scene",scenesP:"Hooks and trailers. Swipe to find a story.",openScenes:"Open Scenes",
+nrH:"New releases",cfP:"Swipe through the latest shows. Tap the centre poster to open it.",nrP:"Hover a poster for the story. Open it for every episode.",nrPt:"Tap a poster to open the show and its episodes.",nrMore:n=>`+${n} written`,nrOpen:"Open the show",continueH:"Continue watching",continueP:"Pick up exactly where the cliffhanger left you.",startH:"Start with episode one",startP:"Every first episode is free.",picksH:"Editor’s picks",picksP:"Where we would start tonight.",scenesH:"Watch a scene",scenesP:"Hooks and trailers. Swipe to find a story.",openScenes:"Open Scenes",
 fantasyH:"Fantasy and romance",thrillerH:"Thrillers and revenge",
 brandEye:"Brand Originals",brandH:"The brand drives the plot.",brandP:"A Dubai revenge drama written so a product lives inside the story. Lucía cracks a can of Mai Dubai in every episode, and every ring-pull goes in the jar. Tap a can to drop one in.",jarL:"ring-pulls in the jar · target 10,000",brandNote:"Spec branded series. Mai Dubai is the example brand, not a commissioned campaign.",howBrands:"How brand series work",
 libOriginals:"formats planned for launch",libWritten:"seconds per episode, 9:16 vertical",libProduced:"languages from day one",libMinutes:"revenue streams, from viewers to brands",
@@ -784,7 +826,7 @@ brandLine:"مشهد واحد كفيل بتغيير كل شيء.",splashP:"مسل
 nDiscover:"اكتشف",nScenes:"مشاهد",nBrowse:"تصفّح",nList:"قائمتي",nInv:"للمستثمرين",nInvS:"المستثمرون",tourShort:"الجولة",
 watchEp1:"شاهد الحلقة الأولى",watchTrailer:"شاهد الإعلان",resume:"تابع الحلقة",details:"تفاصيل المسلسل",myList:"قائمتي",inList:"في قائمتي",trailer:"الإعلان",episodes:"الحلقات",episode:"الحلقة",ep:"الحلقة",like:"إعجاب",share:"مشاركة",tapSound:"المس لتشغيل الصوت",
 outNow:"متاحة الآن",written:"مكتوبة",epsN:"حلقة",each:"للحلقة",newTag:"جديد",brandTag:"عمل لعلامة تجارية",bilTag:"عربي · إنجليزي",
-nrH:"أحدث الإصدارات",nrP:"مرّر المؤشر على البوستر لتعرف القصة، وافتحه لتشاهد كل الحلقات.",nrPt:"المس البوستر لتفتح العمل وحلقاته.",nrMore:n=>`+${n} مكتوبة`,nrOpen:"افتح العمل",continueH:"تابع المشاهدة",continueP:"عُد إلى اللحظة التي توقّفت عندها بالضبط.",startH:"ابدأ من الحلقة الأولى",startP:"الحلقة الأولى من كل مسلسل مجانية.",picksH:"اختيارات المحرّر",picksP:"من هنا نبدأ الليلة.",scenesH:"شاهد مشهداً",scenesP:"لحظات افتتاحية وإعلانات. مرّر لتجد قصتك.",openScenes:"افتح المشاهد",
+nrH:"أحدث الإصدارات",cfP:"تنقّل بين أحدث الأعمال، والمس البوستر في المنتصف لتفتحه.",nrP:"مرّر المؤشر على البوستر لتعرف القصة، وافتحه لتشاهد كل الحلقات.",nrPt:"المس البوستر لتفتح العمل وحلقاته.",nrMore:n=>`+${n} مكتوبة`,nrOpen:"افتح العمل",continueH:"تابع المشاهدة",continueP:"عُد إلى اللحظة التي توقّفت عندها بالضبط.",startH:"ابدأ من الحلقة الأولى",startP:"الحلقة الأولى من كل مسلسل مجانية.",picksH:"اختيارات المحرّر",picksP:"من هنا نبدأ الليلة.",scenesH:"شاهد مشهداً",scenesP:"لحظات افتتاحية وإعلانات. مرّر لتجد قصتك.",openScenes:"افتح المشاهد",
 fantasyH:"فانتازيا ورومانسية",thrillerH:"تشويق وانتقام",
 brandEye:"أعمال العلامات التجارية",brandH:"العلامة تقود الحبكة.",brandP:"دراما انتقام في دبي كُتبت ليعيش المنتج داخل القصة. في كل حلقة تفتح لوسيا علبة «ماي دبي»، وكل حلقة علبة تسقط في الجرة. المس علبة لتضيف واحدة.",jarL:"حلقة في الجرة · الهدف ١٠٬٠٠٠",brandNote:"مسلسل مقترح بعلامة تجارية، و«ماي دبي» فيه مثال توضيحي، وليس حملة بتكليف من العلامة.",howBrands:"كيف تعمل مسلسلات العلامات",
 libOriginals:"فورمات مخطط لها عند الإطلاق",libWritten:"ثانية للحلقة، بصيغة عمودية 9:16",libProduced:"لغتان منذ اليوم الأول",libMinutes:"مصادر إيراد، من المشاهد إلى العلامة",
@@ -896,7 +938,9 @@ function renderHome(){
     </div></div>
     <div class="dots" id="picker">${S.map((s,i)=>`<button type="button" data-hero="${i}" aria-label="${esc(fullTitle(s))}"><i></i></button>`).join("")}</div>
   </div>
-  <section class="sec" id="newReleases">${rowHead(t("nrH"),canHover()?t("nrP"):t("nrPt"),"rN")}<div class="nrow wrap" id="rN">${NRO.map(id=>by[id]).filter(Boolean).map(s=>`<button class="nr" type="button" data-series="${s.id}" data-nr="${s.id}" style="--a:${NRA[s.id]}" aria-label="${esc(fullTitle(s))}"><img src="nr/${s.id}.jpg" alt="" loading="lazy">${s.isNew?`<span class="nb"><span class="chip co">${t("newTag")}</span></span>`:""}<span class="nx"></span></button>`).join("")}</div></section>
+  <section class="sec cfs" id="newReleases"><div class="sh wrap"><div><h2>${t("nrH")}${ic("fwd","i chev flip")}</h2><p>${t("cfP")}</p></div></div>
+  <div class="cf" id="cf" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(t("nrH"))}">${NRO.map(id=>by[id]).filter(Boolean).map((s,k)=>`<div class="cfc" role="button" tabindex="-1" data-cfi="${k}" aria-label="${esc(fullTitle(s))}"><span class="cfp" style="--bg:url('nr/${s.id}.jpg')"><img src="nr/${s.id}.jpg" alt="" class="${NRA[s.id]>.6?"fit":""}" draggable="false"><video muted loop playsinline preload="none"></video>${s.isNew?`<span class="nb"><span class="chip co">${t("newTag")}</span></span>`:""}</span><span class="cft"><b>${esc(fullTitle(s))}</b><small>${esc(L(s.genre))} · ${s.eps.length?`${s.eps.length} ${t("outNow")}`:t("trailer")}</small></span></div>`).join("")}</div>
+  <button class="circ cfa l" type="button" data-cf="-1" aria-label="Previous">${ic("back")}</button><button class="circ cfa r" type="button" data-cf="1" aria-label="Next">${ic("fwd")}</button></section>
   ${cw.length?`<section class="sec">${rowHead(t("continueH"),t("continueP"),"rC")}<div class="row wrap" id="rC">${cw.map(({s,e,p})=>`<button class="tile sm" type="button" data-play="${s.id}-${e.n}"><span class="tw2"><img src="${s.key}" alt="" loading="lazy"><span class="pl2">${ic("play")}</span><span class="pr"><i style="width:${Math.min(100,p/e.dur*100)}%"></i></span></span><span class="tt2"><b>${esc(fullTitle(s))}</b><span>${t("ep")} ${e.n} · ${esc(L(e.title))} · ${fmt(e.dur-p)} ${lang==="ar"?"متبقية":"left"}</span></span></button>`).join("")}</div></section>`:""}
   <section class="sec">${rowHead(t("startH"),t("startP"),"rS")}<div class="row wrap" id="rS">${S.map(s=>tile(s,`${L(s.genre)} · ${s.eps.length?`${s.eps.length} ${t("outNow")}`:t("trailer")}`)).join("")}</div></section>
   <section class="sec">${rowHead(t("scenesH"),t("scenesP"),"rT",`<button class="pill g" style="height:38px;padding:0 16px;font-size:14px" type="button" data-go="scenes">${t("openScenes")}</button>`)}<div class="row wrap" id="rT">${S.map(s=>`<button class="scn" type="button" data-play="${s.id}-0"><img src="${s.tposter}" alt="" loading="lazy"><span class="pl">${ic("play")}</span><span class="ct"><b>${esc(fullTitle(s))}</b><span>${esc(L(s.tag))}</span></span></button>`).join("")}</div></section>
@@ -929,7 +973,7 @@ function renderHome(){
   <section class="sec">${rowHead(t("thrillerH"),lang==="ar"?"حلقات من لندن ونيويورك ودبي والرياض.":"Episodes from London, New York, Dubai and Riyadh.","rR")}<div class="row wrap" id="rR">${thr.flatMap(s=>s.eps.map(e=>epCard(s,e))).join("")}</div></section>
   <div class="wrap io"><div class="stat3"><div><b><bdi dir="ltr">70–100</bdi></b><span>${t("libOriginals")}</span></div><div><b><bdi dir="ltr">60–120</bdi></b><span>${t("libWritten")}</span></div><div><b><bdi dir="ltr">EN · AR</bdi></b><span>${t("libProduced")}</span></div><div><b>7</b><span>${t("libMinutes")}</span></div></div></div>
   ${footer()}`;
-  heroShow(heroI,true);
+  heroShow(heroI,true);cfInit();
 }
 const isMob=()=>matchMedia("(max-width:860px)").matches;
 function heroShow(i,first){
@@ -949,7 +993,44 @@ function heroShow(i,first){
   clearTimeout(heroTimer);heroTimer=setTimeout(()=>{if(view==="home"&&$("#pl").hidden)heroShow(heroI+1)},HDUR);
 }
 function listBtn(b,id){const on=has("list",id);b.innerHTML=b.classList.contains("circ")?ic(on?"check":"plus"):`${ic(on?"check":"plus")}<span>${on?t("inList"):t("myList")}</span>`;b.setAttribute("aria-label",on?t("inList"):t("myList"));b.dataset.list=id}
-function pauseBg(){$$("#v-home video,#feed video").forEach(v=>v.pause());clearTimeout(heroTimer)}
+/* ---------- cover flow ---------- */
+let cfOver=false,cfI=0,cfOn=true,cfHold=false,cfT=null,cfV=null,cfSound=false,cfDrag=null,cfMoved=false;const CFT=7000;
+function cfLayout(){
+  const cs=$$(".cfc");if(!cs.length)return;const n=cs.length,W=$("#cf").clientWidth,cw=cs[0].offsetWidth,mob=W<700;
+  cs.forEach((c,k)=>{let d=k-cfI;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d),sg=Math.sign(d);
+    const x=a?sg*(cw*(mob?.58:.74)+(a-1)*cw*(mob?.36:.5)):0;
+    c.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${-a*(mob?90:130)}px) rotateY(${-sg*Math.min(a,1)*(mob?20:26)}deg) scale(${1-Math.min(a,3)*.07})`;
+    c.style.zIndex=100-a;c.style.opacity=a>3?0:1;c.style.filter=a?`brightness(${1-Math.min(a,3)*.17})`:"none";c.style.pointerEvents=a>3?"none":"auto";
+    c.classList.toggle("c",a===0);c.setAttribute("aria-hidden",a>3)});
+  const s=cfShow();if($("#cfImg")){$("#cfImg").src=`nr/${s.id}.jpg`;$("#cfT").textContent=fullTitle(s);$("#cfS").textContent=`${L(s.genre)} · ${s.creator?L(s.creator.n):t("creatorV")}`;
+  $("#cfWatch").dataset.play=s.eps.length?`${s.id}-1`:`${s.id}-0`;$("#cfEps").dataset.series=s.id;$("#cfList").dataset.list=s.id;$("#cfList").querySelector("use").setAttribute("href",has("list",s.id)?"#check":"#plus")}
+  cfVideo();cfTick();
+}
+const cfShow=()=>by[NRO.filter(id=>by[id])[cfI]];
+function cfVideo(){
+  if(cfV){cfV.pause();cfV.classList.remove("on");cfV.removeAttribute("src");cfV.load();cfV=null}
+  clearTimeout(cfVideo.t);if(!cfOver)return;cfVideo.t=setTimeout(()=>{const c=$(".cfc.c");if(!c||view!=="home"||!$("#pl").hidden||!cfOver)return;const v=c.querySelector("video"),s=cfShow();v.src=s.trailer;v.muted=!cfSound;cfV=v;v.addEventListener("playing",()=>v.classList.add("on"),{once:true});v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})},650);
+}
+function cfTick(){clearTimeout(cfT);if(!$("#cf")||!cfOn||cfHold||matchMedia("(prefers-reduced-motion:reduce)").matches)return;cfT=setTimeout(()=>cfGo(cfI+1),CFT)}
+function cfGo(k){const n=$$(".cfc").length;if(!n)return;cfI=(k%n+n)%n;cfLayout()}
+function cfSetHold(h){if(cfHold===h)return;cfHold=h;if(h)clearTimeout(cfT);else cfTick()}
+function cfInit(){
+  const cf=$("#cf");if(!cf)return;cfLayout();
+  
+  cf.addEventListener("pointerdown",e=>{cfDrag={x:e.clientX,id:e.pointerId};cfMoved=false});
+  cf.addEventListener("pointermove",e=>{if(cfDrag&&Math.abs(e.clientX-cfDrag.x)>8)cfMoved=true});
+  const end=e=>{if(!cfDrag)return;const dx=e.clientX-cfDrag.x;cfDrag=null;if(Math.abs(dx)>45)cfGo(cfI+(dx<0?1:-1)*Math.max(1,Math.round(Math.abs(dx)/220)))};
+  cf.addEventListener("pointerup",end);cf.addEventListener("pointercancel",()=>cfDrag=null);
+  cf.addEventListener("click",e=>{if(cfMoved){cfMoved=false;return}const c=e.target.closest(".cfc");if(!c)return;const k=+c.dataset.cfi;if(k===cfI)go(`series-${cfShow().id}`);else cfGo(k)});
+  let wl=0;cf.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();if(Date.now()-wl<450)return;if(Math.abs(e.deltaX)>12){wl=Date.now();cfGo(cfI+(e.deltaX>0?1:-1))}},{passive:false});
+  cf.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();cfGo(cfI+1)}if(e.key==="ArrowLeft"){e.preventDefault();cfGo(cfI-1)}if(e.key==="Enter")go(`series-${cfShow().id}`)});
+  cf.addEventListener("mouseover",e=>{const c=e.target.closest(".cfc.c");if(c&&!cfOver&&canHover()){cfOver=true;cfVideo()}else if(!c&&cfOver&&!e.target.closest(".cfc.c")){cfOver=false;cfVideo()}});
+  cf.addEventListener("mouseleave",()=>{if(cfOver){cfOver=false;cfVideo()}});
+  const box=$("#newReleases");box.addEventListener("mouseenter",()=>cfSetHold(true));box.addEventListener("mouseleave",()=>cfSetHold(false));
+}
+addEventListener("resize",()=>{if(view==="home")cfLayout()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(cfT);if(cfV)cfV.pause()}else if(view==="home"&&$("#cf")){cfTick();if(cfV)cfV.play().catch(()=>{})}});
+function pauseBg(){clearTimeout(cfT);clearTimeout(cfVideo.t);if(cfV){cfV.pause()}$$("#v-home video,#feed video").forEach(v=>v.pause());clearTimeout(heroTimer)}
 
 /* ---------- series ---------- */
 function renderSeries(id){
@@ -1163,12 +1244,12 @@ const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
 
 /* ---------- player ---------- */
 const vid=$("#vid"),P={sid:null,n:0,cd:null,last:0,ad:null};
-function openPlayer(sid,n){
+function openPlayer(sid,n){clearTimeout(cfT);clearTimeout(cfVideo.t);if(cfV)cfV.pause();
   const s=by[sid];P.sid=sid;P.n=n;
   if($("#pl").hidden){$("#pl").hidden=false;document.body.classList.add("noscroll");pauseBg()}
   loadEp();
 }
-function closePlayer(){vid.pause();vid.removeAttribute("src");vid.load();clearInterval(P.cd);clearInterval(P.ad);$("#pl").hidden=true;$("#ovl").innerHTML="";document.body.classList.remove("noscroll");if(view==="home")heroShow(heroI)}
+function closePlayer(){if(view==="home"&&$("#cf")){cfTick();cfVideo()}vid.pause();vid.removeAttribute("src");vid.load();clearInterval(P.cd);clearInterval(P.ad);$("#pl").hidden=true;$("#ovl").innerHTML="";document.body.classList.remove("noscroll");if(view==="home")heroShow(heroI)}
 function exitPlayer(){go(prevHash&&!prevHash.startsWith("watch-")?prevHash:`series-${P.sid}`)}
 function loadEp(){
   const s=by[P.sid],n=P.n,e=n?s.eps[n-1]:null;
@@ -1310,7 +1391,7 @@ document.addEventListener("click",e=>{
   if(d.go){e.preventDefault();return go(d.go)}
   if(d.play){closeSheet();const[sid,n]=d.play.split("-");st.muted=st.muted&&false;return go(`watch-${sid}-${n}`)}
   if(d.series){closeSheet();return go(`series-${d.series}`)}
-  if(d.list){const on=tog("list",d.list);toast(on?t("toastList"):t("toastUnlist"));if(b.id==="hList"||b.id==="sList"||b.closest("#pop"))listBtn(b,d.list);else if(b.classList.contains("rb")){b.classList.toggle("on",on);b.querySelector("use").setAttribute("href",on?"#check":"#plus")}else if(b.closest("#side"))sideUI();return}
+  if(d.list){const on=tog("list",d.list);toast(on?t("toastList"):t("toastUnlist"));if(b.id==="cfList")b.querySelector("use").setAttribute("href",on?"#check":"#plus");else if(b.id==="hList"||b.id==="sList"||b.closest("#pop"))listBtn(b,d.list);else if(b.classList.contains("rb")){b.classList.toggle("on",on);b.querySelector("use").setAttribute("href",on?"#check":"#plus")}else if(b.closest("#side"))sideUI();return}
   if(d.hero){return heroShow(+d.hero)}
   if(d.hstep){return heroShow(heroI+(+d.hstep)*(document.dir==="rtl"?-1:1))}
   if(d.scroll){const r=$("#"+d.scroll);const dir=document.dir==="rtl"?-1:1;r.scrollBy({left:dir*(+d.d)*r.clientWidth*.8,behavior:"smooth"});return}
@@ -1319,6 +1400,7 @@ document.addEventListener("click",e=>{
   if(d.can){st.jar=Math.min(10000,st.jar+1);save();const j=$("#jarN");if(j)j.textContent=String(st.jar).padStart(4,"0");b.classList.remove("pop");b.offsetWidth;b.classList.add("pop");return}
   if(d.cart){closeSheet();toast(d.cart==="2"?t("toastDrive"):t("toastCart"));return}
   if(d.pmute!==undefined){const v=$("#pop video");if(v){v.muted=!v.muted;b.querySelector("use").setAttribute("href",v.muted?"#mute":"#vol")}return}
+  if(d.cf){if(d.cf==="t"){cfOn=!cfOn;b.querySelector("use").setAttribute("href",cfOn?"#pause":"#play");cfTick();return}if(d.cf==="snd"){cfSound=!cfSound;b.querySelector("use").setAttribute("href",cfSound?"#vol":"#mute");if(cfV)cfV.muted=!cfSound;return}return cfGo(cfI+(+d.cf))}
   if(d.share)return share(d.share);
   if(d.fmute!==undefined){st.muted=!st.muted;save();$$("#feed video").forEach(v=>v.muted=st.muted);$$("[data-fmute] use").forEach(u=>u.setAttribute("href",st.muted?"#mute":"#vol"));return}
   if(d.plan){planSel=d.plan;$$(".plan").forEach(x=>x.setAttribute("aria-pressed",x.dataset.plan===planSel));return}
