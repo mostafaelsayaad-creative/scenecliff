@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://mostafaelsayaad-creative.github.io/scenecliff/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="a/icon.svg">
+<link rel="icon" href="a/sc-icon.svg">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -539,7 +539,7 @@ tfoot td{font-weight:700;background:#f6f4fa}
 </div>
 
 <header class="hd">
-  <button type="button" data-go="home" aria-label="SceneCliff home"><img class="logo" src="a/logo-dark.svg" alt="SceneCliff"></button>
+  <button type="button" data-go="home" aria-label="SceneCliff home"><img class="logo" src="a/sc-logo-dark.svg" alt="SceneCliff"></button>
   <nav class="nav" aria-label="Main">
     <button type="button" data-go="home" data-t="nDiscover">Discover</button>
     <button type="button" data-go="scenes" data-t="nScenes">Scenes</button>
@@ -959,9 +959,9 @@ function browseGrid(){
 }
 function renderList(){
   const r=st.list.map(id=>by[id]).filter(Boolean);
-  $("#v-list").innerHTML=`<div class="wrap ph"><h1>${t("listH")}</h1><p>${t("listP")}</p>${r.length?`<div class="grid">${r.map(card).join("")}</div>`:`<div class="empty"><img src="a/icon.svg" alt=""><p>${t("listEmpty")}</p><button class="btn w" type="button" data-go="browse">${t("nBrowse")}</button></div>`}</div>${footer()}`;
+  $("#v-list").innerHTML=`<div class="wrap ph"><h1>${t("listH")}</h1><p>${t("listP")}</p>${r.length?`<div class="grid">${r.map(card).join("")}</div>`:`<div class="empty"><img src="a/sc-icon.svg" alt=""><p>${t("listEmpty")}</p><button class="btn w" type="button" data-go="browse">${t("nBrowse")}</button></div>`}</div>${footer()}`;
 }
-const footer=()=>`<footer class="foot wrap"><img class="logo" src="a/logo-dark.svg" alt="SceneCliff"><span class="io">${t("foot1")}<br>${t("foot2")}</span><span>© 2026 SceneCliff · scenecliff.com</span></footer>`;
+const footer=()=>`<footer class="foot wrap"><img class="logo" src="a/sc-logo-dark.svg" alt="SceneCliff"><span class="io">${t("foot1")}<br>${t("foot2")}</span><span>© 2026 SceneCliff · scenecliff.com</span></footer>`;
 
 /* ---------- scenes feed ---------- */
 const SCENES=[...S.map(s=>({s,n:0})),...S.filter(s=>s.eps.length).map(s=>({s,n:1}))];
@@ -1119,7 +1119,7 @@ function railUI(){
 }
 function epRows(s){return[s.eps.length?`<button class="eli" type="button" data-play="${s.id}-0" aria-current="${P.n===0}"><img src="${s.tposter}" alt=""><span class="x"><b>${t("trailer")}</b><span>${esc(L(s.tag))}</span></span><span class="s">${ic("film")}</span></button>`:"",...s.eps.map(e=>{const ok=okEp(s,e.n);return`<button class="eli" type="button" data-play="${s.id}-${e.n}" aria-current="${P.n===e.n}"><img src="${e.img}" alt=""><span class="x"><b>${e.n}. ${esc(L(e.title))}</b><span>${fmt(e.dur)} · ${e.n<=FREE?t("free"):ok?t("unlocked"):`${PRICE} ${lang==="ar"?"عملات":"coins"}`}</span></span><span class="s">${ok?ic(P.n===e.n?"pause":"play"):ic("lock")}</span></button>`}),s.total>s.eps.length?`<div class="eli dim"><img src="${s.poster}" alt=""><span class="x"><b>${s.eps.length+1}–${s.total}</b><span>${t("inProd")}</span></span><span class="s">${ic("bell")}</span></div>`:""].join("")}
 function sideUI(){const s=by[P.sid];$("#side").innerHTML=`<div class="facts"><span class="eyebrow">${esc(L(s.genre))}</span>${badges(s)}</div><h2>${esc(fullTitle(s))}</h2><p class="d">${esc(L(s.desc))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill g" style="height:40px;padding:0 16px;font-size:14px" type="button" data-list="${s.id}">${ic(has("list",s.id)?"check":"plus")}${has("list",s.id)?t("inList"):t("myList")}</button><button class="pill g" style="height:40px;padding:0 16px;font-size:14px" type="button" data-series="${s.id}">${t("details")}</button></div><div class="elist">${epRows(s)}</div>`;const cur=$("#side [aria-current=true]");if(cur)cur.scrollIntoView({block:"nearest"})}
-const stepSvg=`<img class="step" src="a/icon.svg" alt="">`;
+const stepSvg=`<img class="step" src="a/sc-icon.svg" alt="">`;
 function nextOf(){const s=by[P.sid];return P.n+1}
 function endCard(){
   const s=by[P.sid],n=nextOf();st.stats.cliff++;save();
