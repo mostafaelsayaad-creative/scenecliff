@@ -89,7 +89,7 @@ body.invm .tabs{grid-template-columns:repeat(5,1fr)}
 .tabs button[aria-current=true] svg{stroke:var(--co)}
 main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:600px){.lL{display:none}.lS{display:inline}.hd>button:first-child{flex:none}}
-@media(max-width:600px){.sh .nb{display:none}}
+
 @media(max-width:420px){.logo{height:24px}.coins{padding:0 9px}.lang{padding:0 9px}.tools{gap:6px}}
 
 /* hero: full-bleed, Apple TV */
@@ -138,6 +138,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .sh .nb{display:flex;gap:6px}
 .sh .nb button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
 .sh .nb button:hover{background:rgba(255,255,255,.08)}
+@media(max-width:600px){.sh .nb{display:none}}
 [dir=rtl] .flip{transform:scaleX(-1)}
 .row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding-block:10px 14px;margin-block:-10px -8px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
@@ -174,6 +175,43 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .scn .ct b{font-size:20px;display:block;line-height:1.15}
 .scn .ct span{font-size:14px;color:rgba(255,255,255,.8)}
 .scn .pl{position:absolute;top:14px;inset-inline-end:14px;z-index:1;width:44px;height:44px;border-radius:50%;background:rgba(14,13,17,.6);display:grid;place-items:center;backdrop-filter:blur(6px)}
+
+/* new releases: poster shelf + hover preview */
+.nrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding-block:12px 18px;margin-block:-12px -10px;scrollbar-width:none;--nrh:clamp(260px,25vw,380px)}
+.nrow::-webkit-scrollbar{display:none}
+.nr{position:relative;flex:none;height:var(--nrh);aspect-ratio:var(--a);border-radius:12px;overflow:hidden;background:var(--ch);scroll-snap-align:start;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .3s}
+.nr img{width:100%;height:100%;object-fit:cover}
+.nr:hover,.nr.on{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
+.nrow:has(.nr.on) .nr:not(.on){opacity:.55}
+.nr .nb{position:absolute;top:10px;inset-inline-start:10px}
+.nr .nx{position:absolute;inset:auto 0 0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nr:hover .nx,.nr.on .nx{transform:scaleX(1)}
+@media(max-width:600px){.nrow{--nrh:250px;gap:12px}}
+.pop{position:fixed;z-index:56;width:var(--pw);border-radius:18px;overflow:hidden;background:#1a1820;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.1);transform-origin:var(--ox) var(--oy);animation:popin .26s cubic-bezier(.2,.8,.2,1)}
+.pop.out{animation:popout .16s ease-in forwards}
+@keyframes popin{from{opacity:0;transform:scale(var(--s0))}}
+@keyframes popout{to{opacity:0;transform:scale(.92)}}
+.pop .pm{position:relative;display:block;width:100%;aspect-ratio:4/5;background:#000;cursor:pointer}
+.pop .pm img,.pop .pm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pop .pm video{opacity:0;transition:opacity .5s}
+.pop .pm video.on{opacity:1}
+.pop .pm::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(0deg,#1a1820,rgba(26,24,32,0))}
+.pop .pmu{position:absolute;top:12px;inset-inline-end:12px;z-index:2;width:38px;height:38px}
+.pop .pmu svg{width:18px;height:18px}
+.pop .pi{position:relative;margin-top:-64px;padding:0 18px 18px;display:grid;gap:10px}
+.pop h3{font-size:22px;line-height:1.15}
+.pop .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:rgba(255,255,255,.75)}
+.pop .ptag{font-size:14px;line-height:1.45;color:rgba(255,255,255,.9)}
+.pop .pact{display:flex;align-items:center;gap:8px}
+.pop .pact .pill{height:42px;padding:0 18px;font-size:14px}
+.pop .pact .circ{width:42px;height:42px}
+.pop .pact .sp{flex:1}
+.pop .peps{display:flex;flex-wrap:wrap;gap:6px}
+.pop .peps button{height:30px;min-width:30px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.pop .peps button:hover{background:rgba(255,255,255,.2)}
+.pop .peps svg{width:13px;height:13px}
+.pop .pmore{font-size:12px;color:var(--mut)}
+[dir=rtl] .pop h3{line-height:1.35}
 
 /* brand band */
 .brand{margin-top:clamp(36px,5vw,64px);background:var(--ch);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:520px}
@@ -631,7 +669,7 @@ const S=[
 {id:"sb",title:{en:"The Superstar in My Back Seat",ar:"النجم في المقعد الخلفي"},genre:{en:"Thriller",ar:"تشويق"},g:["thriller","drama","brand"],city:{en:"Riyadh",ar:"الرياض"},brand:1,isNew:1,
  tag:{en:"He asked for twenty minutes. Then he vanished.",ar:"طلب عشرين دقيقة فقط، ثم اختفى."},
  desc:{en:"Ninety minutes before the biggest show of Riyadh Season, pop star Arlo Vance asks his driver, Claire, to switch off the tracking. Then he disappears. Every piece of evidence points at her, and every clue she needs to clear her name is hidden in the Li L9 she drives.",ar:"قبل تسعين دقيقة من أكبر حفلات موسم الرياض، يطلب نجم البوب آرلو فانس من سائقته كلير إيقاف التتبّع، ثم يختفي. كل الأدلة تشير إليها، وكل دليل تحتاجه لتبرئة اسمها مخبّأ في سيارة Li L9 التي تقودها."},
- total:15,len:{en:"60–80s",ar:"60–80 ثانية"},key:"i/sb-keyart.jpg",poster:"i/sb-poster.jpg?v=2",trailer:"v/sb-hook.mp4",tposter:"i/sb-poster.jpg?v=2",thumb:"i/sb-thumb.jpg",
+ total:15,len:{en:"60–80s",ar:"60–80 ثانية"},key:"i/sb-key16.jpg",poster:"i/sb-poster.jpg?v=2",trailer:"v/sb-hook.mp4",tposter:"i/sb-poster.jpg?v=2",thumb:"i/sb-key16.jpg",
  eps:[["Twenty Minutes","عشرون دقيقة",79,"His phone lights up in the door pocket: “Is it done?”","هاتفه يضيء في جيب الباب: «هل انتهى الأمر؟»"],["Is It Done?","هل انتهى الأمر؟",73,"A text lands on Jade’s phone: “Got him. On the way.”","رسالة تصل إلى هاتف جايد: «أمسكناه. في الطريق.»"],["The Log","السجلّ",77,"Her headrest glows: “I sent Tom home. Not you.”","مسند رأسها يضيء: «أنا مَن أرسل توم إلى البيت، لا أنتِ.»"],["Driver Only","للسائق فقط",71,"Ruby Nash goes live: the driver switched off the tracking.","روبي ناش تبثّ مباشرة: السائقة أوقفت التتبّع."],["The Pick","الريشة",60,"One press tilts the third row. Two letters: H.V.","ضغطة واحدة تُميل الصف الثالث. حرفان: H.V."]],
  guide:[["Statement","الإفادة","The ceiling screen wakes on its own: RIYADH_1999.","شاشة السقف تعمل وحدها: RIYADH_1999."],["Riyadh, 1999","الرياض، ١٩٩٩","One search from the back seat, fifteen kilometres away.","بحث واحد من المقعد الخلفي، على بُعد خمسة عشر كيلومتراً."],["The Race","السباق","Jade confesses what she told Arlo that morning.","جايد تعترف بما قالته لآرلو صباح ذلك اليوم."],["The Letter","الرسالة","A letter for every birthday. He never got one.","رسالة في كل عيد ميلاد، ولم تصله واحدة."],["Fifteen Years","خمسة عشر عاماً","Driver-only: Nadine admits she kept every envelope.","المكالمة للسائقة فقط: نادين تعترف بأنها احتفظت بكل الرسائل."],["Palm Grove","بالم جروف","The barrier lifts for the L9 alone.","الحاجز يرتفع لسيارة L9 وحدها."],["Hi, Dad","مرحباً يا أبي","Fifteen years, two words.","خمسة عشر عاماً، وكلمتان."],["The Long Way Back","طريق العودة الطويل","Side by side in the back, he warms his father’s zone to 25°.","جنباً إلى جنب في الخلف، يرفع حرارة منطقة والده إلى ٢٥°."],["Encore","الإعادة","“This one’s for the man in seat 1A.” The seat is empty.","«هذه للرجل في المقعد 1A.» والمقعد فارغ."],["Front Row","الصف الأول","“Claire, it’s Henry. I didn’t get on the plane.”","«كلير، أنا هنري. لم أركب الطائرة.»"]]},
 {id:"sp",title:{en:"The Storm Prince",ar:"أمير العاصفة"},genre:{en:"Fantasy romance",ar:"رومانسية فانتازية"},g:["fantasy","romance"],city:{en:"Norse sky kingdom",ar:"مملكة في السماء"},
@@ -661,6 +699,7 @@ const S=[
  total:30,len:{en:"60s",ar:"60 ثانية"},key:"i/ow-keyart.jpg",poster:"p/onewish.jpg",trailer:"v/onewish.mp4",tposter:"p/onewish.jpg",private:2,eps:[]}
 ].map(s=>({...s,eps:s.eps.map((e,i)=>({n:i+1,id:`${s.id}-ep${i+1}`,title:{en:e[0],ar:e[1]},dur:e[2],seed:{en:e[3],ar:e[4]},src:`v/${s.id}-ep${i+1}.mp4`,img:`p/${s.id}-ep${i+1}.jpg`}))}));
 const by=Object.fromEntries(S.map(s=>[s.id,s]));
+const NRO=["mt","sb","ss","sp","sl","eb","td","ow"],NRA={sb:640/1138,eb:640/1138,ss:640/1133,sp:640/964,mt:640/960,ow:640/1137,sl:640/855,td:640/1138};
 const CANS=[["orange","Sunrise Brew",{en:"Orange Passionfruit",ar:"برتقال وفاكهة الآلام"}],["watermelon","Ruby Cloud",{en:"Watermelon Raspberry",ar:"بطيخ وتوت العليق"}],["figs","The Truce",{en:"Figs",ar:"تين"}],["sparkling","Canal Breeze",{en:"Sparkling Water",ar:"مياه فوّارة"}],["tonic","The Second Pour",{en:"Tonic Water",ar:"مياه تونيك"}]];
 const SBF=[[{en:"Zero Gravity seats",ar:"مقاعد انعدام الجاذبية"},{en:"His seat, still reclined, after he’s gone.",ar:"مقعده ما زال مائلاً بعد رحيله."}],[{en:"Tracking log",ar:"سجلّ التتبّع"},{en:"The log shows when the car went dark.",ar:"السجلّ يكشف لحظة انقطاع التتبّع."}],[{en:"Driver-only audio",ar:"صوت للسائق فقط"},{en:"Arlo’s voice, for her ears only.",ar:"صوت آرلو، لأذنيها وحدها."}],[{en:"29-inch screen",ar:"شاشة ٢٩ بوصة"},{en:"Ruby Nash goes live on the car’s own screen.",ar:"روبي ناش تبثّ مباشرة على شاشة السيارة نفسها."}],[{en:"One-touch 3rd-row tilt",ar:"إمالة الصف الثالث بلمسة"},{en:"One press, and the guitar pick turns up.",ar:"ضغطة واحدة، فتظهر ريشة الجيتار."}],[{en:"21-inch ceiling screen",ar:"شاشة السقف ٢١ بوصة"},{en:"A home video wakes above the seats.",ar:"فيديو عائلي يعمل فوق المقاعد."}],[{en:"Navigation history",ar:"سجلّ الملاحة"},{en:"One search from the back seat leads to Palm Grove.",ar:"بحث واحد من المقعد الخلفي يقود إلى بالم جروف."}],[{en:"Hands-free calling",ar:"الاتصال دون استخدام اليدين"},{en:"On the highway, every call stays on the wheel.",ar:"على الطريق السريع، كل مكالمة من المقود."}],[{en:"29-inch screen",ar:"شاشة ٢٩ بوصة"},{en:"NADINE CALLING lights up the cabin.",ar:"«نادين تتصل» تضيء المقصورة."}],[{en:"Driver-only audio",ar:"صوت للسائق فقط"},{en:"She takes the call so Jade can’t hear it.",ar:"تأخذ المكالمة كي لا تسمعها جايد."}],[{en:"Exterior presence",ar:"الحضور الخارجي"},{en:"At the gate, only the L9 gets in.",ar:"عند البوابة، لا يدخل سوى L9."}],[{en:"The car as witness",ar:"السيارة شاهدة"},{en:"Waiting at the kerb while father and son meet.",ar:"تنتظر عند الرصيف بينما يلتقي الأب وابنه."}],[{en:"Climate · range extender",ar:"التكييف · موسّع المدى"},{en:"He warms his father’s zone to 25°.",ar:"يدفئ منطقة والده إلى ٢٥°."}],[{en:"Artist tunnel arrival",ar:"الوصول إلى نفق الفنانين"},{en:"Fifteen years of letters, handed back in the tunnel.",ar:"رسائل خمسة عشر عاماً تعود إلى صاحبها في النفق."}],[{en:"33-speaker sound",ar:"صوت من ٣٣ سماعة"},{en:"Henry hears his son’s concert, alone in the car.",ar:"هنري يسمع حفل ابنه وحده في السيارة."}]];
 const pmCard=(f,i)=>{const n=i+1,live=n<=by.sb.eps.length;return `<${live?`button type="button" data-play="sb-${n}"`:"div"} class="pm"><img src="p/sb-ep${n}.jpg" alt="" loading="lazy"><span class="ov"><small>${t("ep")} ${String(n).padStart(2,"0")}${live?"":` · ${t("writtenTag")}`}</small><b>${esc(L(f[0]))}</b><span>${esc(L(f[1]))}</span></span>${live?`<span class="pl2">${ic("play")}</span>`:""}</${live?"button":"div"}>`};
@@ -672,7 +711,7 @@ brandLine:"One scene changes everything.",splashP:"Short, vertical drama series.
 nDiscover:"Discover",nScenes:"Scenes",nBrowse:"Browse",nList:"My List",nInv:"For investors",nInvS:"Investors",tourShort:"Tour",
 watchEp1:"Watch episode 1",watchTrailer:"Watch the trailer",resume:"Resume episode",details:"Series details",myList:"My List",inList:"In My List",trailer:"Trailer",episodes:"Episodes",episode:"Episode",ep:"EP",like:"Like",share:"Share",tapSound:"Tap for sound",
 outNow:"out now",written:"written",epsN:"episodes",each:"each",newTag:"NEW",brandTag:"Brand Original",bilTag:"EN · AR",
-continueH:"Continue watching",continueP:"Pick up exactly where the cliffhanger left you.",startH:"Start with episode one",startP:"Every first episode is free.",picksH:"Editor’s picks",picksP:"Where we would start tonight.",scenesH:"Watch a scene",scenesP:"Hooks and trailers. Swipe to find a story.",openScenes:"Open Scenes",
+nrH:"New releases",nrP:"Hover a poster for the story. Open it for every episode.",nrPt:"Tap a poster to open the show and its episodes.",nrMore:n=>`+${n} written`,nrOpen:"Open the show",continueH:"Continue watching",continueP:"Pick up exactly where the cliffhanger left you.",startH:"Start with episode one",startP:"Every first episode is free.",picksH:"Editor’s picks",picksP:"Where we would start tonight.",scenesH:"Watch a scene",scenesP:"Hooks and trailers. Swipe to find a story.",openScenes:"Open Scenes",
 fantasyH:"Fantasy and romance",thrillerH:"Thrillers and revenge",
 brandEye:"Brand Originals",brandH:"The brand drives the plot.",brandP:"A Dubai revenge drama written so a product lives inside the story. Lucía cracks a can of Mai Dubai in every episode, and every ring-pull goes in the jar. Tap a can to drop one in.",jarL:"ring-pulls in the jar · target 10,000",brandNote:"Spec branded series. Mai Dubai is the example brand, not a commissioned campaign.",howBrands:"How brand series work",
 libOriginals:"formats planned for launch",libWritten:"seconds per episode, 9:16 vertical",libProduced:"languages from day one",libMinutes:"revenue streams, from viewers to brands",
@@ -738,7 +777,7 @@ brandLine:"مشهد واحد كفيل بتغيير كل شيء.",splashP:"مسل
 nDiscover:"اكتشف",nScenes:"مشاهد",nBrowse:"تصفّح",nList:"قائمتي",nInv:"للمستثمرين",nInvS:"المستثمرون",tourShort:"الجولة",
 watchEp1:"شاهد الحلقة الأولى",watchTrailer:"شاهد الإعلان",resume:"تابع الحلقة",details:"تفاصيل المسلسل",myList:"قائمتي",inList:"في قائمتي",trailer:"الإعلان",episodes:"الحلقات",episode:"الحلقة",ep:"الحلقة",like:"إعجاب",share:"مشاركة",tapSound:"المس لتشغيل الصوت",
 outNow:"متاحة الآن",written:"مكتوبة",epsN:"حلقة",each:"للحلقة",newTag:"جديد",brandTag:"عمل لعلامة تجارية",bilTag:"عربي · إنجليزي",
-continueH:"تابع المشاهدة",continueP:"عُد إلى اللحظة التي توقّفت عندها بالضبط.",startH:"ابدأ من الحلقة الأولى",startP:"الحلقة الأولى من كل مسلسل مجانية.",picksH:"اختيارات المحرّر",picksP:"من هنا نبدأ الليلة.",scenesH:"شاهد مشهداً",scenesP:"لحظات افتتاحية وإعلانات. مرّر لتجد قصتك.",openScenes:"افتح المشاهد",
+nrH:"أحدث الإصدارات",nrP:"مرّر المؤشر على البوستر لتعرف القصة، وافتحه لتشاهد كل الحلقات.",nrPt:"المس البوستر لتفتح العمل وحلقاته.",nrMore:n=>`+${n} مكتوبة`,nrOpen:"افتح العمل",continueH:"تابع المشاهدة",continueP:"عُد إلى اللحظة التي توقّفت عندها بالضبط.",startH:"ابدأ من الحلقة الأولى",startP:"الحلقة الأولى من كل مسلسل مجانية.",picksH:"اختيارات المحرّر",picksP:"من هنا نبدأ الليلة.",scenesH:"شاهد مشهداً",scenesP:"لحظات افتتاحية وإعلانات. مرّر لتجد قصتك.",openScenes:"افتح المشاهد",
 fantasyH:"فانتازيا ورومانسية",thrillerH:"تشويق وانتقام",
 brandEye:"أعمال العلامات التجارية",brandH:"العلامة تقود الحبكة.",brandP:"دراما انتقام في دبي كُتبت ليعيش المنتج داخل القصة. في كل حلقة تفتح لوسيا علبة «ماي دبي»، وكل حلقة علبة تسقط في الجرة. المس علبة لتضيف واحدة.",jarL:"حلقة في الجرة · الهدف ١٠٬٠٠٠",brandNote:"مسلسل مقترح بعلامة تجارية، و«ماي دبي» فيه مثال توضيحي، وليس حملة بتكليف من العلامة.",howBrands:"كيف تعمل مسلسلات العلامات",
 libOriginals:"فورمات مخطط لها عند الإطلاق",libWritten:"ثانية للحلقة، بصيغة عمودية 9:16",libProduced:"لغتان منذ اليوم الأول",libMinutes:"مصادر إيراد، من المشاهد إلى العلامة",
@@ -850,6 +889,7 @@ function renderHome(){
     </div></div>
     <div class="dots" id="picker">${S.map((s,i)=>`<button type="button" data-hero="${i}" aria-label="${esc(fullTitle(s))}"><i></i></button>`).join("")}</div>
   </div>
+  <section class="sec" id="newReleases">${rowHead(t("nrH"),canHover()?t("nrP"):t("nrPt"),"rN")}<div class="nrow wrap" id="rN">${NRO.map(id=>by[id]).filter(Boolean).map(s=>`<button class="nr" type="button" data-series="${s.id}" data-nr="${s.id}" style="--a:${NRA[s.id]}" aria-label="${esc(fullTitle(s))}"><img src="nr/${s.id}.jpg" alt="" loading="lazy">${s.isNew?`<span class="nb"><span class="chip co">${t("newTag")}</span></span>`:""}<span class="nx"></span></button>`).join("")}</div></section>
   ${cw.length?`<section class="sec">${rowHead(t("continueH"),t("continueP"),"rC")}<div class="row wrap" id="rC">${cw.map(({s,e,p})=>`<button class="tile sm" type="button" data-play="${s.id}-${e.n}"><span class="tw2"><img src="${s.key}" alt="" loading="lazy"><span class="pl2">${ic("play")}</span><span class="pr"><i style="width:${Math.min(100,p/e.dur*100)}%"></i></span></span><span class="tt2"><b>${esc(fullTitle(s))}</b><span>${t("ep")} ${e.n} · ${esc(L(e.title))} · ${fmt(e.dur-p)} ${lang==="ar"?"متبقية":"left"}</span></span></button>`).join("")}</div></section>`:""}
   <section class="sec">${rowHead(t("startH"),t("startP"),"rS")}<div class="row wrap" id="rS">${S.map(s=>tile(s,`${L(s.genre)} · ${s.eps.length?`${s.eps.length} ${t("outNow")}`:t("trailer")}`)).join("")}</div></section>
   <section class="sec">${rowHead(t("scenesH"),t("scenesP"),"rT",`<button class="pill g" style="height:38px;padding:0 16px;font-size:14px" type="button" data-go="scenes">${t("openScenes")}</button>`)}<div class="row wrap" id="rT">${S.map(s=>`<button class="scn" type="button" data-play="${s.id}-0"><img src="${s.tposter}" alt="" loading="lazy"><span class="pl">${ic("play")}</span><span class="ct"><b>${esc(fullTitle(s))}</b><span>${esc(L(s.tag))}</span></span></button>`).join("")}</div></section>
@@ -1061,6 +1101,40 @@ function renderInv(){
 
 /* ---------- router ---------- */
 let view="home",seriesId=null,prevHash="home";
+/* ---------- new releases hover preview ---------- */
+const canHover=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
+let popT=null,popC=null,popFor=null;
+function closePop(now){clearTimeout(popT);clearTimeout(popC);const p=$("#pop");$$(".nr.on").forEach(x=>x.classList.remove("on"));popFor=null;if(!p)return;const v=p.querySelector("video");if(v){v.pause();v.removeAttribute("src")}if(now)return p.remove();p.classList.add("out");setTimeout(()=>p.remove(),160)}
+function openPop(card){
+  const s=by[card.dataset.nr];if(!s)return;if(popFor===card)return;
+  const old=$("#pop");if(old){const v=old.querySelector("video");if(v)v.pause();old.remove()}
+  $$(".nr.on").forEach(x=>x.classList.remove("on"));card.classList.add("on");popFor=card;
+  const r=card.getBoundingClientRect(),pw=Math.round(Math.min(360,Math.max(300,r.width*1.55)));
+  const eps=s.eps.map(e=>`<button type="button" data-play="${s.id}-${e.n}" title="${esc(L(e.title))}">${okEp(s,e.n)?"":ic("lock","i")}${e.n}</button>`).join("");
+  const more=s.total-s.eps.length;
+  const el=document.createElement("div");el.className="pop";el.id="pop";el.setAttribute("role","dialog");el.setAttribute("aria-label",fullTitle(s));
+  el.innerHTML=`<button class="pm" type="button" data-series="${s.id}" aria-label="${esc(t("nrOpen"))}"><img src="${s.tposter||s.poster}" alt=""><video muted loop playsinline preload="auto"></video></button><button class="circ pmu" type="button" data-pmute aria-label="Sound">${ic("mute")}</button>
+  <div class="pi"><h3>${esc(fullTitle(s))}</h3>
+  <div class="pmeta"><span>${esc(L(s.genre))}</span><span>·</span><span>${esc(L(s.city))}</span>${s.isNew?`<span class="chip co">${t("newTag")}</span>`:""}${s.brand?`<span class="chip co io">${t("brandTag")}</span>`:""}${s.bil?`<span class="chip">${t("bilTag")}</span>`:""}</div>
+  <p class="ptag">${esc(L(s.tag))}</p>
+  <div class="pmeta">${esc(metaLine(s))}${s.creator?` · ${esc(L(s.creator.n))}`:""}</div>
+  <div class="pact"><button class="pill w" type="button" data-play="${s.eps.length?`${s.id}-1`:`${s.id}-0`}">${ic("play")}${s.eps.length?t("watchEp1"):t("watchTrailer")}</button><button class="circ" type="button" data-list="${s.id}" aria-label="${t("myList")}">${ic(has("list",s.id)?"check":"plus")}</button><span class="sp"></span><button class="circ" type="button" data-series="${s.id}" aria-label="${t("details")}">${ic("down")}</button></div>
+  ${s.eps.length?`<div class="peps"><button type="button" data-play="${s.id}-0">${ic("film")}${t("trailer")}</button>${eps}</div>`:""}${more>0?`<span class="pmore">${t("nrMore",more)}</span>`:""}</div>`;
+  el.style.setProperty("--pw",pw+"px");document.body.appendChild(el);
+  const H=el.offsetHeight;let left=r.left+r.width/2-pw/2,top=r.top+r.height/2-H/2;
+  left=Math.max(16,Math.min(innerWidth-pw-16,left));top=Math.max(88,Math.min(innerHeight-H-16,top));
+  el.style.left=left+"px";el.style.top=top+"px";
+  el.style.setProperty("--ox",(r.left+r.width/2-left)+"px");el.style.setProperty("--oy",(r.top+r.height/2-top)+"px");el.style.setProperty("--s0",(r.width/pw).toFixed(3));
+  const v=el.querySelector("video");v.src=s.trailer;v.muted=true;v.addEventListener("playing",()=>v.classList.add("on"),{once:true});setTimeout(()=>{if(v.isConnected)v.play().catch(()=>{})},250);
+  el.addEventListener("mouseenter",()=>clearTimeout(popC));el.addEventListener("mouseleave",()=>{popC=setTimeout(()=>closePop(),200)});
+}
+document.addEventListener("mouseover",e=>{if(!canHover())return;const c=e.target.closest(".nr");if(!c)return;clearTimeout(popC);clearTimeout(popT);popT=setTimeout(()=>openPop(c),popFor?60:320)});
+document.addEventListener("mouseout",e=>{const c=e.target.closest(".nr");if(!c||c.contains(e.relatedTarget))return;clearTimeout(popT);if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#pop"))return;popC=setTimeout(()=>closePop(),220)});
+document.addEventListener("focusin",e=>{const c=e.target.closest(".nr");if(c&&c.matches(":focus-visible")&&canHover())openPop(c)});
+addEventListener("scroll",()=>{if(popFor)closePop()},{passive:true});
+let mX=-1,mY=-1,rT=null;document.addEventListener("mousemove",e=>{mX=e.clientX;mY=e.clientY},{passive:true});
+document.addEventListener("scroll",e=>{if(e.target.id!=="rN"||!canHover())return;if(popFor)closePop(true);clearTimeout(rT);rT=setTimeout(()=>{const c=document.elementFromPoint(mX,mY)?.closest?.(".nr");if(c)openPop(c)},180)},true);
+addEventListener("resize",()=>closePop(true));
 function show(v,arg){
   view=v;$$(".view").forEach(x=>x.hidden=x.id!==`v-${v}`);pauseBg();
   if(v==="home")renderHome();else if(v==="series"){seriesId=arg;renderSeries(arg)}else if(v==="browse")renderBrowse();else if(v==="list")renderList();else if(v==="investors")renderInv();else if(v==="scenes")renderScenes();
@@ -1069,6 +1143,7 @@ function show(v,arg){
   window.scrollTo(0,0);
 }
 function route(){
+  closePop(true);
   const h=location.hash.slice(1)||"home";
   if(h.startsWith("watch-")){const p=h.split("-");if(by[p[1]]){if(!$(".view:not([hidden])")||view===null)show("home");openPlayer(p[1],+p[2]||0);return}}
   if(!$("#pl").hidden)closePlayer();
@@ -1228,7 +1303,7 @@ document.addEventListener("click",e=>{
   if(d.go){e.preventDefault();return go(d.go)}
   if(d.play){closeSheet();const[sid,n]=d.play.split("-");st.muted=st.muted&&false;return go(`watch-${sid}-${n}`)}
   if(d.series){closeSheet();return go(`series-${d.series}`)}
-  if(d.list){const on=tog("list",d.list);toast(on?t("toastList"):t("toastUnlist"));if(b.id==="hList"||b.id==="sList")listBtn(b,d.list);else if(b.classList.contains("rb")){b.classList.toggle("on",on);b.querySelector("use").setAttribute("href",on?"#check":"#plus")}else if(b.closest("#side"))sideUI();return}
+  if(d.list){const on=tog("list",d.list);toast(on?t("toastList"):t("toastUnlist"));if(b.id==="hList"||b.id==="sList"||b.closest("#pop"))listBtn(b,d.list);else if(b.classList.contains("rb")){b.classList.toggle("on",on);b.querySelector("use").setAttribute("href",on?"#check":"#plus")}else if(b.closest("#side"))sideUI();return}
   if(d.hero){return heroShow(+d.hero)}
   if(d.hstep){return heroShow(heroI+(+d.hstep)*(document.dir==="rtl"?-1:1))}
   if(d.scroll){const r=$("#"+d.scroll);const dir=document.dir==="rtl"?-1:1;r.scrollBy({left:dir*(+d.d)*r.clientWidth*.8,behavior:"smooth"});return}
@@ -1236,6 +1311,7 @@ document.addEventListener("click",e=>{
   if(d.remind){const on=tog("remind",d.remind);if(on)toast(t("toastRemind"));b.innerHTML=`${ic("bell")}${on?t("reminded"):t("remindMe")}`;return}
   if(d.can){st.jar=Math.min(10000,st.jar+1);save();const j=$("#jarN");if(j)j.textContent=String(st.jar).padStart(4,"0");b.classList.remove("pop");b.offsetWidth;b.classList.add("pop");return}
   if(d.cart){closeSheet();toast(d.cart==="2"?t("toastDrive"):t("toastCart"));return}
+  if(d.pmute!==undefined){const v=$("#pop video");if(v){v.muted=!v.muted;b.querySelector("use").setAttribute("href",v.muted?"#mute":"#vol")}return}
   if(d.share)return share(d.share);
   if(d.fmute!==undefined){st.muted=!st.muted;save();$$("#feed video").forEach(v=>v.muted=st.muted);$$("[data-fmute] use").forEach(u=>u.setAttribute("href",st.muted?"#mute":"#vol"));return}
   if(d.plan){planSel=d.plan;$$(".plan").forEach(x=>x.setAttribute("aria-pressed",x.dataset.plan===planSel));return}
