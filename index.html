@@ -106,6 +106,8 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .hero .txt{max-width:640px}
 .hero .gm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85)}
 .hero h1{font-size:clamp(44px,6vw,92px);margin:10px 0 12px;letter-spacing:-.035em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h1.long,.sx h1.long{font-size:clamp(34px,4.1vw,62px);max-width:16ch}
+@media(max-width:860px){.hero h1.long,.sx h1.long{font-size:clamp(30px,8.4vw,44px)}}
 .hero .pre{display:block;font-size:.34em;letter-spacing:-.01em;color:rgba(255,255,255,.78);margin-bottom:4px}
 .hero .tag{font-size:clamp(17px,1.5vw,21px);color:#fff;max-width:34ch;font-weight:500}
 .hero .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin:12px 0 22px;color:rgba(255,255,255,.7);font-size:14px}
@@ -655,6 +657,11 @@ const FREE=3,PRICE=10;
 
 /* ---------- content: Mostafa Elsayaad originals ---------- */
 const S=[
+{id:"tb",title:{en:"Trapped in the Book, Hunted by the Queen’s Huntsman",ar:"حبيسة الكتاب، يطاردها صيّاد الملكة"},genre:{en:"Dark fantasy romance",ar:"فانتازيا رومانسية مظلمة"},g:["fantasy","romance","thriller"],city:{en:"Aldmere · Baltimore",ar:"ألدمير · بالتيمور"},isNew:1,creator:{n:{en:"Jessy",ar:"جيسي"},r:{en:"Creator · AI Artist",ar:"المبدعة · فنانة ذكاء اصطناعي"},i:"JE"},
+ tag:{en:"She knows every page. Except the last one.",ar:"تعرف كل صفحة… إلا الأخيرة."},
+ desc:{en:"June Avery, 23, works nights in a Baltimore pharmacy and sleeps in her father’s attic, the stepdaughter who always eats last. One night she reads her late mother’s green book aloud and the ink pulls her in. She wakes as Princess Neve on the eve of the Blood Moon, with the Queen’s Huntsman sent to bring back her heart. June knows the plot. Every life she saves, the ink climbs higher up her arm, and the Queen has started to notice that someone is reading her story.",ar:"جون أفري، ٢٣ عاماً، تعمل ليلاً في صيدلية في بالتيمور وتنام في عُلّية بيت أبيها، الابنة التي تأكل دائماً آخر الجميع. ذات ليلة تقرأ كتاب أمها الراحلة الأخضر بصوت عالٍ، فيسحبها الحبر إلى داخله. تستيقظ أميرةً اسمها نيف عشية القمر الدموي، وصيّاد الملكة في طريقه ليعود بقلبها. جون تعرف الحبكة، لكن كلما أنقذت حياة صعد الحبر أعلى في ذراعها، والملكة بدأت تشعر أن أحداً يقرأ قصتها."},
+ total:6,len:{en:"45–80s",ar:"45–80 ثانية"},key:"i/tb-keyart.jpg",poster:"p/tb-poster.jpg",trailer:"v/tb-hook.mp4",tposter:"p/tb-poster.jpg",
+ eps:[["The Last Page","الصفحة الأخيرة",78,"The ink lifts off the page.","الحبر يرتفع عن الصفحة."],["The North Tower","البرج الشمالي",58,"“She hasn’t climbed these stairs in seven years.”","«لم تصعد هذه السلالم منذ سبع سنوات.»"],["The Queen","الملكة",69,"“My Mirror says your heart ripens under the Blood Moon.”","«مرآتي تقول إن قلبك ينضج تحت القمر الدموي.»"],["The Wood","الغابة",57,"“He never comes home.”","«إنه لا يعود إلى البيت أبداً.»"],["The First Rewrite","إعادة الكتابة الأولى",46,"“That is also not in the book.”","«وهذا أيضاً ليس في الكتاب.»"],["Someone Who Read You","شخص قرأك",64,"“Who trapped this woman in here?”","«مَن حبس هذه المرأة هنا؟»"]]},
 {id:"mt",title:{en:"Makeover to Takeover",ar:"من الإطلالة إلى الصدارة"},genre:{en:"Romantic fantasy",ar:"فانتازيا رومانسية"},g:["fantasy","romance","drama"],city:{en:"Westbridge High",ar:"ثانوية ويستبريدج"},isNew:1,creator:{n:{en:"Jessy",ar:"جيسي"},r:{en:"Creator · AI Artist",ar:"المبدعة · فنانة ذكاء اصطناعي"},i:"JE"},
  tag:{en:"The magic ends at eight. She doesn’t.",ar:"السحر ينتهي في الثامنة… وهي لا."},
  desc:{en:"Jess Rivera has practised the squad’s routines for years without letting anyone watch. When the captain crosses her name off the audition sheet and the whole school laughs, a fairy stylist offers her a flawless glow-up. The catch: the magic ends at eight on showcase night, the exact moment she has to dance. The look is borrowed. The talent was always hers.",ar:"تتدرّب جيس ريفيرا على رقصات الفريق منذ سنوات دون أن تسمح لأحد برؤيتها. حين تشطب القائدة اسمها من قائمة تجارب الأداء وتضحك المدرسة كلها، تعرض عليها مصمّمة إطلالات سحرية تحوّلاً مثالياً. لكن السحر ينتهي في الثامنة ليلة العرض، في اللحظة نفسها التي عليها أن ترقص فيها. الإطلالة مُستعارة، أما الموهبة فكانت لها دائماً."},
@@ -699,7 +706,7 @@ const S=[
  total:30,len:{en:"60s",ar:"60 ثانية"},key:"i/ow-keyart.jpg",poster:"p/onewish.jpg",trailer:"v/onewish.mp4",tposter:"p/onewish.jpg",private:2,eps:[]}
 ].map(s=>({...s,eps:s.eps.map((e,i)=>({n:i+1,id:`${s.id}-ep${i+1}`,title:{en:e[0],ar:e[1]},dur:e[2],seed:{en:e[3],ar:e[4]},src:`v/${s.id}-ep${i+1}.mp4`,img:`p/${s.id}-ep${i+1}.jpg`}))}));
 const by=Object.fromEntries(S.map(s=>[s.id,s]));
-const NRO=["mt","sb","ss","sp","sl","eb","td","ow"],NRA={sb:640/1138,eb:640/1138,ss:640/1133,sp:640/964,mt:640/960,ow:640/1137,sl:640/855,td:640/1138};
+const NRO=["tb","mt","sb","ss","sp","sl","eb","td","ow"],NRA={tb:640/1132,sb:640/1138,eb:640/1138,ss:640/1133,sp:640/964,mt:640/960,ow:640/1137,sl:640/855,td:640/1138};
 const CANS=[["orange","Sunrise Brew",{en:"Orange Passionfruit",ar:"برتقال وفاكهة الآلام"}],["watermelon","Ruby Cloud",{en:"Watermelon Raspberry",ar:"بطيخ وتوت العليق"}],["figs","The Truce",{en:"Figs",ar:"تين"}],["sparkling","Canal Breeze",{en:"Sparkling Water",ar:"مياه فوّارة"}],["tonic","The Second Pour",{en:"Tonic Water",ar:"مياه تونيك"}]];
 const SBF=[[{en:"Zero Gravity seats",ar:"مقاعد انعدام الجاذبية"},{en:"His seat, still reclined, after he’s gone.",ar:"مقعده ما زال مائلاً بعد رحيله."}],[{en:"Tracking log",ar:"سجلّ التتبّع"},{en:"The log shows when the car went dark.",ar:"السجلّ يكشف لحظة انقطاع التتبّع."}],[{en:"Driver-only audio",ar:"صوت للسائق فقط"},{en:"Arlo’s voice, for her ears only.",ar:"صوت آرلو، لأذنيها وحدها."}],[{en:"29-inch screen",ar:"شاشة ٢٩ بوصة"},{en:"Ruby Nash goes live on the car’s own screen.",ar:"روبي ناش تبثّ مباشرة على شاشة السيارة نفسها."}],[{en:"One-touch 3rd-row tilt",ar:"إمالة الصف الثالث بلمسة"},{en:"One press, and the guitar pick turns up.",ar:"ضغطة واحدة، فتظهر ريشة الجيتار."}],[{en:"21-inch ceiling screen",ar:"شاشة السقف ٢١ بوصة"},{en:"A home video wakes above the seats.",ar:"فيديو عائلي يعمل فوق المقاعد."}],[{en:"Navigation history",ar:"سجلّ الملاحة"},{en:"One search from the back seat leads to Palm Grove.",ar:"بحث واحد من المقعد الخلفي يقود إلى بالم جروف."}],[{en:"Hands-free calling",ar:"الاتصال دون استخدام اليدين"},{en:"On the highway, every call stays on the wheel.",ar:"على الطريق السريع، كل مكالمة من المقود."}],[{en:"29-inch screen",ar:"شاشة ٢٩ بوصة"},{en:"NADINE CALLING lights up the cabin.",ar:"«نادين تتصل» تضيء المقصورة."}],[{en:"Driver-only audio",ar:"صوت للسائق فقط"},{en:"She takes the call so Jade can’t hear it.",ar:"تأخذ المكالمة كي لا تسمعها جايد."}],[{en:"Exterior presence",ar:"الحضور الخارجي"},{en:"At the gate, only the L9 gets in.",ar:"عند البوابة، لا يدخل سوى L9."}],[{en:"The car as witness",ar:"السيارة شاهدة"},{en:"Waiting at the kerb while father and son meet.",ar:"تنتظر عند الرصيف بينما يلتقي الأب وابنه."}],[{en:"Climate · range extender",ar:"التكييف · موسّع المدى"},{en:"He warms his father’s zone to 25°.",ar:"يدفئ منطقة والده إلى ٢٥°."}],[{en:"Artist tunnel arrival",ar:"الوصول إلى نفق الفنانين"},{en:"Fifteen years of letters, handed back in the tunnel.",ar:"رسائل خمسة عشر عاماً تعود إلى صاحبها في النفق."}],[{en:"33-speaker sound",ar:"صوت من ٣٣ سماعة"},{en:"Henry hears his son’s concert, alone in the car.",ar:"هنري يسمع حفل ابنه وحده في السيارة."}]];
 const pmCard=(f,i)=>{const n=i+1,live=n<=by.sb.eps.length;return `<${live?`button type="button" data-play="sb-${n}"`:"div"} class="pm"><img src="p/sb-ep${n}.jpg" alt="" loading="lazy"><span class="ov"><small>${t("ep")} ${String(n).padStart(2,"0")}${live?"":` · ${t("writtenTag")}`}</small><b>${esc(L(f[0]))}</b><span>${esc(L(f[1]))}</span></span>${live?`<span class="pl2">${ic("play")}</span>`:""}</${live?"button":"div"}>`};
@@ -862,7 +869,7 @@ function coinsUI(){const c=$("#coins");c.classList.toggle("pass",st.pass);$("#co
 const _m=0;const metaLine=s=>`${s.total} ${t("epsN")} · ${L(s.len)} ${t("each")} · ${s.eps.length?`${s.eps.length} ${t("outNow")}`:t("trailer")}`;
 const badges=s=>`${s.isNew?`<span class="chip co">${t("newTag")}</span>`:""}${s.brand?`<span class="chip co io">${t("brandTag")}</span>`:""}${s.bil?`<span class="chip">${t("bilTag")}</span>`:""}`;
 const fullTitle=s=>s.pre?`${L(s.pre)} ${L(s.title)}`:L(s.title);
-const card=s=>`<button class="card${s.id==="sb"?" bare":""}" type="button" data-series="${s.id}" aria-label="${esc(fullTitle(s))}"><img src="${s.poster}" alt="" loading="lazy"><span class="badge">${s.isNew?`<span class="chip co">${t("newTag")}</span>`:s.brand?`<span class="chip co io">${t("brandTag")}</span>`:""}</span><span class="ct"><small>${esc(L(s.genre))}</small><b>${esc(fullTitle(s))}</b></span></button>`;
+const card=s=>`<button class="card${s.id==="sb"||s.id==="tb"?" bare":""}" type="button" data-series="${s.id}" aria-label="${esc(fullTitle(s))}"><img src="${s.poster}" alt="" loading="lazy"><span class="badge">${s.isNew?`<span class="chip co">${t("newTag")}</span>`:s.brand?`<span class="chip co io">${t("brandTag")}</span>`:""}</span><span class="ct"><small>${esc(L(s.genre))}</small><b>${esc(fullTitle(s))}</b></span></button>`;
 const tile=(s,sub)=>`<button class="tile" type="button" data-series="${s.id}"><span class="tw2"><img src="${s.thumb||s.key}" alt="" loading="lazy"><span class="badge">${s.isNew?`<span class="chip co">${t("newTag")}</span>`:s.brand?`<span class="chip co io">${t("brandTag")}</span>`:""}</span></span><span class="tt2"><b>${esc(fullTitle(s))}</b><span>${esc(sub||`${L(s.genre)} · ${L(s.city)}`)}</span></span></button>`;
 const epCard=(s,e)=>{const ok=okEp(s,e.n);return`<button class="card" type="button" data-play="${s.id}-${e.n}"><img src="${e.img}" alt="" loading="lazy"><span class="badge">${ok?(e.n<=FREE?`<span class="chip">${t("free")}</span>`:""):`<span class="chip">${ic("lock","i")}${PRICE}</span>`}</span><span class="ct"><small>${esc(fullTitle(s))}</small><b>${t("ep")} ${e.n} · ${esc(L(e.title))}</b></span></button>`};
 const firstPlay=s=>s.eps.length?`watch-${s.id}-1`:`watch-${s.id}-0`;
@@ -875,7 +882,7 @@ let heroI=0,heroTimer=null;const HDUR=10000;
 function renderHome(){
   const cw=lastTouched();
   const fan=S.filter(s=>s.g.includes("fantasy")),thr=S.filter(s=>(s.g.includes("thriller")||s.g.includes("revenge"))&&s.eps.length);
-  const picks=["mt","sb","ss","sp","sl","eb","td"].map(id=>by[id]);
+  const picks=["tb","mt","sb","ss","sp","sl","eb","td"].map(id=>by[id]);
   $("#v-home").innerHTML=`
   <div class="hero" id="hero" style="--hdur:${HDUR}ms">
     <div class="bg"><img id="hImg" alt=""><video id="hVidM" muted loop playsinline preload="metadata"></video></div>
@@ -930,7 +937,7 @@ function heroShow(i,first){
   const im=$("#hImg");im.style.animation="none";im.src=s.key;im.offsetWidth;im.style.animation="";
   const v=$("#hVidM");if(isMob()){v.poster=s.tposter;v.src=s.trailer;v.muted=true;v.play().catch(()=>{})}else{v.pause();v.removeAttribute("src")}
   $("#hBad").innerHTML=`<span>${esc(L(s.genre))}</span><span>·</span><span>${esc(L(s.city))}</span>${badges(s)}`;
-  $("#hT").innerHTML=s.pre?`<span class="pre">${esc(L(s.pre))}</span>${esc(L(s.title))}`:esc(L(s.title));
+  $("#hT").classList.toggle("long",L(s.title).length>30);$("#hT").innerHTML=s.pre?`<span class="pre">${esc(L(s.pre))}</span>${esc(L(s.title))}`:esc(L(s.title));
   $("#hTag").textContent=L(s.tag);
   $("#hMeta").innerHTML=`<span>${esc(metaLine(s))}</span><span>·</span><span>9:16</span>`;
   const r=resumeOf(s);
@@ -955,7 +962,7 @@ function renderSeries(id){
     <button class="circ back" type="button" data-go="home" aria-label="${t("back")}">${ic("back","i flip")}</button>
     <div class="in wrap">
       <div class="facts" style="font-weight:600;font-size:15px;color:rgba(255,255,255,.85)"><span>${esc(L(s.genre))}</span><span>·</span><span>${esc(L(s.city))}</span>${badges(s)}</div>
-      <h1>${s.pre?`<span style="display:block;font-size:.4em;color:var(--mut);margin-bottom:6px">${esc(L(s.pre))}</span>`:""}${esc(L(s.title))}</h1>
+      <h1 class="${L(s.title).length>30?"long":""}">${s.pre?`<span style="display:block;font-size:.4em;color:var(--mut);margin-bottom:6px">${esc(L(s.pre))}</span>`:""}${esc(L(s.title))}</h1>
       <p class="tag">${esc(L(s.tag))}</p>
       <p class="desc">${esc(L(s.desc))}</p>
       <div class="ctas" style="display:flex;flex-wrap:wrap;gap:10px">
