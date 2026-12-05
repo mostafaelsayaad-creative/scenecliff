@@ -397,6 +397,29 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .splash small{color:var(--mut);font-size:13px;animation:fade .8s 1.4s both}
 @media(max-width:600px){.splash .mos{grid-template-columns:repeat(3,1fr)}}
 
+/* Li Auto placement map */
+.pm{position:relative;flex:0 0 auto;width:clamp(150px,15vw,200px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--ch);color:#fff;text-align:start;display:block;scroll-snap-align:start}
+.pm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+button.pm:hover img{transform:scale(1.05)}
+.pm .ov{position:absolute;inset:auto 0 0 0;padding:60px 12px 12px;display:grid;gap:4px;background:linear-gradient(0deg,rgba(0,0,0,.92) 40%,rgba(0,0,0,0))}
+.pm small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--co)}
+.pm b{font-size:15px;line-height:1.15}
+.pm .ov span{font-size:12px;line-height:1.35;color:rgba(255,255,255,.75)}
+.pm .pl2{position:absolute;top:10px;inset-inline-start:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.pm .pl2 .i{width:14px;height:14px}
+.brand .feat5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:520px}
+.brand .feat5 .pm{width:auto}
+.brand .feat5 .pm .ov{padding:40px 8px 8px}.brand .feat5 .pm b{font-size:12px}.brand .feat5 .pm .ov span,.brand .feat5 .pm .pl2{display:none}
+.bo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:28px}
+.bo .case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:#fff;border:1px solid #e4e0d8;border-radius:16px;overflow:hidden}
+.bo .case img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.bo .case>div{padding:22px;display:flex;flex-direction:column;gap:10px}
+.bo .case h3{font-size:22px;line-height:1.15}
+.bo .case .k{display:flex;gap:20px;margin-top:auto}
+.bo .case .k b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--dk)}
+.bo .case .k span{font-size:12.5px;color:#6b6b6b}
+.recall{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,24px);margin-top:28px}
+@media(max-width:860px){.bo,.recall{grid-template-columns:1fr}.bo .case{grid-template-columns:1fr}.bo .case img{aspect-ratio:16/9;min-height:0}.brand .feat5{max-width:none}}
 /* investors */
 .inv{background:var(--ww);color:var(--dk)}
 .inv .mut{color:#5d5d5d}
@@ -598,6 +621,12 @@ const S=[
  desc:{en:"Two street kids fall into a begging racket run by a man posing as a charity benefactor. After an accident, one of them can see six seconds into the future, and every time he looks, he loses a memory of the brother he is trying to save.",ar:"طفلان من الشارع يقعان في شبكة تسوّل يديرها رجل يختبئ خلف قناع العمل الخيري. بعد حادث، يصبح أحدهما قادراً على رؤية ست ثوانٍ من المستقبل، لكنه في كل مرة ينظر فيها يفقد ذكرى من الأخ الذي يحاول إنقاذه."},
  total:40,len:{en:"60s",ar:"60 ثانية"},key:"i/ss-keyart.jpg",poster:"p/sixseconds.jpg",trailer:"v/sixseconds.mp4",tposter:"p/sixseconds.jpg",isNew:1,
  eps:[["The Price","الثمن",42,"“I’m here to buy my brother back.”","«جئت لأشتري أخي.»"],["The Debt Book","دفتر الديون",47,"“Now the other one has a reason to come back.”","«الآن صار للآخر سبب ليعود.»"],["The Officer","الشرطية",32,"“Are you here on your own?”","«هل أنت هنا وحدك؟»"],["The Last Coin","العملة الأخيرة",38,"“No one saw him come in.”","«لم يره أحد وهو يدخل.»"],["The Second Sound","الصوت الثاني",45,"He hears it before it happens.","يسمعه قبل أن يحدث."],["Change It","غيِّره",56,"“Count the drips.”","«عُدَّ القطرات.»"]]},
+{id:"sb",title:{en:"The Superstar in My Back Seat",ar:"النجم في المقعد الخلفي"},genre:{en:"Thriller",ar:"تشويق"},g:["thriller","drama","brand"],city:{en:"Riyadh",ar:"الرياض"},brand:1,isNew:1,
+ tag:{en:"He asked for twenty minutes. Then he vanished.",ar:"طلب عشرين دقيقة فقط، ثم اختفى."},
+ desc:{en:"Ninety minutes before the biggest show of Riyadh Season, pop star Arlo Vance asks his driver, Claire, to switch off the tracking. Then he disappears. Every piece of evidence points at her, and every clue she needs to clear her name is hidden in the Li L9 she drives.",ar:"قبل تسعين دقيقة من أكبر حفلات موسم الرياض، يطلب نجم البوب آرلو فانس من سائقته كلير إيقاف التتبّع، ثم يختفي. كل الأدلة تشير إليها، وكل دليل تحتاجه لتبرئة اسمها مخبّأ في سيارة Li L9 التي تقودها."},
+ total:15,len:{en:"60–80s",ar:"60–80 ثانية"},key:"i/sb-keyart.jpg",poster:"i/sb-poster.jpg",trailer:"v/sb-hook.mp4",tposter:"p/sb-hook.jpg",
+ eps:[["Twenty Minutes","عشرون دقيقة",79,"His phone lights up in the door pocket: “Is it done?”","هاتفه يضيء في جيب الباب: «هل انتهى الأمر؟»"],["Is It Done?","هل انتهى الأمر؟",73,"A text lands on Jade’s phone: “Got him. On the way.”","رسالة تصل إلى هاتف جايد: «أمسكناه. في الطريق.»"],["The Log","السجلّ",77,"Her headrest glows: “I sent Tom home. Not you.”","مسند رأسها يضيء: «أنا مَن أرسل توم إلى البيت، لا أنتِ.»"],["Driver Only","للسائق فقط",71,"Ruby Nash goes live: the driver switched off the tracking.","روبي ناش تبثّ مباشرة: السائقة أوقفت التتبّع."],["The Pick","الريشة",60,"One press tilts the third row. Two letters: H.V.","ضغطة واحدة تُميل الصف الثالث. حرفان: H.V."]],
+ guide:[["Statement","الإفادة","The ceiling screen wakes on its own: RIYADH_1999.","شاشة السقف تعمل وحدها: RIYADH_1999."],["Riyadh, 1999","الرياض، ١٩٩٩","One search from the back seat, fifteen kilometres away.","بحث واحد من المقعد الخلفي، على بُعد خمسة عشر كيلومتراً."],["The Race","السباق","Jade confesses what she told Arlo that morning.","جايد تعترف بما قالته لآرلو صباح ذلك اليوم."],["The Letter","الرسالة","A letter for every birthday. He never got one.","رسالة في كل عيد ميلاد، ولم تصله واحدة."],["Fifteen Years","خمسة عشر عاماً","Driver-only: Nadine admits she kept every envelope.","المكالمة للسائقة فقط: نادين تعترف بأنها احتفظت بكل الرسائل."],["Palm Grove","بالم جروف","The barrier lifts for the L9 alone.","الحاجز يرتفع لسيارة L9 وحدها."],["Hi, Dad","مرحباً يا أبي","Fifteen years, two words.","خمسة عشر عاماً، وكلمتان."],["The Long Way Back","طريق العودة الطويل","Side by side in the back, he warms his father’s zone to 25°.","جنباً إلى جنب في الخلف، يرفع حرارة منطقة والده إلى ٢٥°."],["Encore","الإعادة","“This one’s for the man in seat 1A.” The seat is empty.","«هذه للرجل في المقعد 1A.» والمقعد فارغ."],["Front Row","الصف الأول","“Claire, it’s Henry. I didn’t get on the plane.”","«كلير، أنا هنري. لم أركب الطائرة.»"]]},
 {id:"sp",title:{en:"The Storm Prince",ar:"أمير العاصفة"},genre:{en:"Fantasy romance",ar:"رومانسية فانتازية"},g:["fantasy","romance"],city:{en:"Norse sky kingdom",ar:"مملكة في السماء"},
  tag:{en:"First the axe. Then the sky.",ar:"الفأس أولاً. ثم السماء."},
  desc:{en:"Halvar, heir of a kingdom in the sky, carries an axe that only wakes for a heart that is whole. He falls for a mortal sea-rescue medic and refuses his bride in front of the whole court, and she walks down to his oldest enemy with the one secret that can end him.",ar:"هالفار، وريث مملكة في السماء، يحمل فأساً لا تستيقظ إلا لقلبٍ كامل. يقع في حب مُسعفة إنقاذ بحري من عالم البشر ويرفض عروسه أمام البلاط كله، فتنزل إلى ألدّ أعدائه ومعها السر الوحيد القادر على إنهائه."},
@@ -626,6 +655,8 @@ const S=[
 ].map(s=>({...s,eps:s.eps.map((e,i)=>({n:i+1,id:`${s.id}-ep${i+1}`,title:{en:e[0],ar:e[1]},dur:e[2],seed:{en:e[3],ar:e[4]},src:`v/${s.id}-ep${i+1}.mp4`,img:`p/${s.id}-ep${i+1}.jpg`}))}));
 const by=Object.fromEntries(S.map(s=>[s.id,s]));
 const CANS=[["orange","Sunrise Brew",{en:"Orange Passionfruit",ar:"برتقال وفاكهة الآلام"}],["watermelon","Ruby Cloud",{en:"Watermelon Raspberry",ar:"بطيخ وتوت العليق"}],["figs","The Truce",{en:"Figs",ar:"تين"}],["sparkling","Canal Breeze",{en:"Sparkling Water",ar:"مياه فوّارة"}],["tonic","The Second Pour",{en:"Tonic Water",ar:"مياه تونيك"}]];
+const SBF=[[{en:"Zero Gravity seats",ar:"مقاعد انعدام الجاذبية"},{en:"His seat, still reclined, after he’s gone.",ar:"مقعده ما زال مائلاً بعد رحيله."}],[{en:"Tracking log",ar:"سجلّ التتبّع"},{en:"The log shows when the car went dark.",ar:"السجلّ يكشف لحظة انقطاع التتبّع."}],[{en:"Driver-only audio",ar:"صوت للسائق فقط"},{en:"Arlo’s voice, for her ears only.",ar:"صوت آرلو، لأذنيها وحدها."}],[{en:"29-inch screen",ar:"شاشة ٢٩ بوصة"},{en:"Ruby Nash goes live on the car’s own screen.",ar:"روبي ناش تبثّ مباشرة على شاشة السيارة نفسها."}],[{en:"One-touch 3rd-row tilt",ar:"إمالة الصف الثالث بلمسة"},{en:"One press, and the guitar pick turns up.",ar:"ضغطة واحدة، فتظهر ريشة الجيتار."}],[{en:"21-inch ceiling screen",ar:"شاشة السقف ٢١ بوصة"},{en:"A home video wakes above the seats.",ar:"فيديو عائلي يعمل فوق المقاعد."}],[{en:"Navigation history",ar:"سجلّ الملاحة"},{en:"One search from the back seat leads to Palm Grove.",ar:"بحث واحد من المقعد الخلفي يقود إلى بالم جروف."}],[{en:"Hands-free calling",ar:"الاتصال دون استخدام اليدين"},{en:"On the highway, every call stays on the wheel.",ar:"على الطريق السريع، كل مكالمة من المقود."}],[{en:"29-inch screen",ar:"شاشة ٢٩ بوصة"},{en:"NADINE CALLING lights up the cabin.",ar:"«نادين تتصل» تضيء المقصورة."}],[{en:"Driver-only audio",ar:"صوت للسائق فقط"},{en:"She takes the call so Jade can’t hear it.",ar:"تأخذ المكالمة كي لا تسمعها جايد."}],[{en:"Exterior presence",ar:"الحضور الخارجي"},{en:"At the gate, only the L9 gets in.",ar:"عند البوابة، لا يدخل سوى L9."}],[{en:"The car as witness",ar:"السيارة شاهدة"},{en:"Waiting at the kerb while father and son meet.",ar:"تنتظر عند الرصيف بينما يلتقي الأب وابنه."}],[{en:"Climate · range extender",ar:"التكييف · موسّع المدى"},{en:"He warms his father’s zone to 25°.",ar:"يدفئ منطقة والده إلى ٢٥°."}],[{en:"Artist tunnel arrival",ar:"الوصول إلى نفق الفنانين"},{en:"Fifteen years of letters, handed back in the tunnel.",ar:"رسائل خمسة عشر عاماً تعود إلى صاحبها في النفق."}],[{en:"33-speaker sound",ar:"صوت من ٣٣ سماعة"},{en:"Henry hears his son’s concert, alone in the car.",ar:"هنري يسمع حفل ابنه وحده في السيارة."}]];
+const pmCard=(f,i)=>{const n=i+1,live=n<=by.sb.eps.length;return `<${live?`button type="button" data-play="sb-${n}"`:"div"} class="pm"><img src="p/sb-ep${n}.jpg" alt="" loading="lazy"><span class="ov"><small>${t("ep")} ${String(n).padStart(2,"0")}${live?"":` · ${t("writtenTag")}`}</small><b>${esc(L(f[0]))}</b><span>${esc(L(f[1]))}</span></span>${live?`<span class="pl2">${ic("play")}</span>`:""}</${live?"button":"div"}>`};
 const GENRES=[["all",{en:"All",ar:"الكل"}],["thriller",{en:"Thriller",ar:"تشويق"}],["fantasy",{en:"Fantasy",ar:"فانتازيا"}],["romance",{en:"Romance",ar:"رومانسية"}],["revenge",{en:"Revenge",ar:"انتقام"}],["brand",{en:"Brand Originals",ar:"أعمال العلامات"}]];
 
 /* ---------- copy ---------- */
@@ -663,9 +694,11 @@ tour:[
 ["Earn the cliffhanger","When an episode ends, the next one is already counting down. This card is where the binge is won."],
 ["Every viewer pays, in money or attention","Subscribers watch everything ad-free with SceneCliff Pass. Everyone else watches free, with an ad before each episode, or unlocks with coins. Viewers and advertisers both pay, and all of it works in this demo."],
 ["Scenes: discovery in a swipe","A vertical feed of hooks and trailers, the way audiences already find stories on social."],
+["Brand Originals: the product is the plot","The Superstar in My Back Seat is a Riyadh thriller built around the Li L9. The car doesn’t sit in the background: it hides the clues, carries the calls and keeps the secrets."],
+["Placement, episode by episode","Every one of the fifteen episodes turns on a real feature of the car: driver-only audio, the ceiling screen, the third-row tilt. The brand sees exactly where it appears before a frame is shot."],
 ["Brand Originals: free to all, paid by brands","Series written with the product inside the plot. They stay open to every viewer to maximise reach, and the brand pays. Tap Shop the scene in the episode to see how a viewer can buy what they just watched."],
 ["The business","Revenue from subscribers, advertisers, brands and partners, not one source. Plus market, launch slate and roadmap. A full marketing plan is ready to walk through with investors who intend to invest."]],
-tourOf:(a,b)=>`Step ${a} of ${b}`,next:"Next",prev:"Back",finish:"Finish",endTour:"End tour",
+shopSb:"The Li L9 feature in this episode, one tap from a test drive. SceneCliff earns a fee for every lead.",testDrive:"Book a test drive",toastDrive:"Test drive requested. Nothing is sent in the demo.",writtenTag:"Written",carH:"The Li L9 in every episode",carP:"Fifteen episodes, fifteen moments where the car moves the story. Tap a produced episode to watch it.",sbNote:"Spec branded series, pitched by THREE59 to Li Auto. Not a commissioned campaign.",sbBandH:"The car is the plot.",sbBandP:"A Riyadh thriller built around the Li L9. A pop star vanishes from the back seat, and his driver clears her name with what the car remembers: a voice in the headrest, a pick in the third row, a home video on the ceiling screen.",sbJar:"episodes with the Li L9 inside the story",boEye:"Brand Originals",boH:"Product placement, written in from page one.",boP:"A Brand Original is a full series built around one product. The brand doesn’t interrupt the story. The story can’t work without it.",bo1:"Brief",bo1p:"We start from the product: the features a buyer should remember and the audience the brand wants to reach.",bo2:"Written into the plot",bo2p:"Each feature becomes a turning point in the story. A feature map shows the brand every episode and every appearance before production.",bo3:"Every episode",bo3p:"The product appears in every episode, earns its moment and ends up in the scenes people clip and share.",boSb:"A pop star vanishes ninety minutes before his concert. Every clue is inside the car: driver-only audio, the ceiling screen, the third-row tilt.",boSbK1:"episodes feature the car",boSbK2:"car features in the story",boMap:"See the placement map",boTd:"A framed mixologist pours her way back. Every can of Mai Dubai drops a ring-pull in the jar, and the jar is the countdown.",boTdK1:"episodes feature the product",boTdK2:"flavours in the story",boRecallH:"Branded content is remembered",boRecall1:"Branded content",boRecall2:"Pre-roll ads",boMoneyH:"Paid for before launch",boMoneyP:"Brand funding covers production up front, adds a revenue line beside coins, ads and Pass, and gives every series a marketing partner on day one.",boSrc:"Nielsen Brand Effect, branded content vs pre-roll recall (2016). Both series are spec pitches, not commissioned campaigns.",tourOf:(a,b)=>`Step ${a} of ${b}`,next:"Next",prev:"Back",finish:"Finish",endTour:"End tour",
 /* investors */
 iEye:"For investors",iH:"Built for the one-minute habit.",iP:"SceneCliff is a streaming home for short, vertical drama series. The series you can watch here are sample formats: examples of the tone, genre, pace and finish we are building. We plan to launch with 70 to 100 formats.",
 iKpiNote:"The titles in this demo are samples of the slate, not the full launch library.",
@@ -727,9 +760,11 @@ tour:[
 ["النهاية المعلّقة تصنع الإدمان","حين تنتهي الحلقة تبدأ التالية بعدٍّ تنازلي. هذه البطاقة هي حيث تُكسب المشاهدة المتواصلة."],
 ["كل مشاهد يدفع، بالمال أو بالانتباه","المشتركون يشاهدون كل شيء بلا إعلانات عبر SceneCliff Pass. والبقية يشاهدون مجاناً مع إعلان قبل كل حلقة، أو يفتحون الحلقات بالعملات. يدفع المشاهد ويدفع المعلن، وكل ذلك يعمل في هذا العرض."],
 ["المشاهد: اكتشاف بتمريرة","موجز عمودي من اللحظات الافتتاحية والإعلانات، بالطريقة التي يكتشف بها الجمهور القصص على منصات التواصل."],
+["أعمال العلامات: المنتج هو الحبكة","«النجم في المقعد الخلفي» مسلسل تشويق في الرياض مبني حول سيارة Li L9. السيارة ليست خلفية للمشهد: هي التي تُخفي الأدلة وتحمل المكالمات وتحفظ الأسرار."],
+["الإدماج حلقةً بحلقة","كل حلقة من الحلقات الخمس عشرة تدور حول ميزة حقيقية في السيارة: الصوت الخاص بالسائق، وشاشة السقف، وإمالة الصف الثالث. ترى العلامة أين تظهر بالضبط قبل تصوير أي لقطة."],
 ["أعمال العلامات: مجانية للجميع، تموّلها العلامات","مسلسلات يُكتب المنتج داخل حبكتها، وتبقى مفتوحة لكل المشاهدين لتصل إلى أوسع جمهور، والعلامة هي التي تدفع. المس «تسوّق المشهد» داخل الحلقة لترى كيف يشتري المشاهد ما رآه للتو."],
 ["نموذج العمل","إيرادات من المشتركين والمعلنين والعلامات والشركاء، لا من مصدر واحد. إضافة إلى السوق ومحتوى الإطلاق وخارطة الطريق. ولدينا خطة تسويقية كاملة جاهزة للنقاش مع الجادّين في الاستثمار."]],
-tourOf:(a,b)=>`الخطوة ${a} من ${b}`,next:"التالي",prev:"السابق",finish:"إنهاء",endTour:"أنهِ الجولة",
+shopSb:"ميزة Li L9 في هذه الحلقة، على بُعد لمسة من تجربة قيادة. ولـ SceneCliff عمولة عن كل عميل محتمل.",testDrive:"احجز تجربة قيادة",toastDrive:"أُرسل طلب تجربة القيادة. لا يُرسل شيء في العرض.",writtenTag:"مكتوبة",carH:"سيارة Li L9 في كل حلقة",carP:"خمس عشرة حلقة، وخمس عشرة لحظة تحرّك فيها السيارة القصة. المس حلقة منتَجة لمشاهدتها.",sbNote:"مسلسل مقترح بعلامة تجارية، قدّمته THREE59 إلى لي أوتو، وليس حملة بتكليف من العلامة.",sbBandH:"السيارة هي الحبكة.",sbBandP:"مسلسل تشويق في الرياض مبني حول سيارة Li L9. نجم بوب يختفي من المقعد الخلفي، وسائقته تبرّئ اسمها بما تتذكّره السيارة: صوت في مسند الرأس، وريشة في الصف الثالث، وفيديو عائلي على شاشة السقف.",sbJar:"حلقة تعيش فيها Li L9 داخل القصة",boEye:"أعمال العلامات التجارية",boH:"إدماج المنتج مكتوب منذ الصفحة الأولى.",boP:"عمل العلامة التجارية مسلسل كامل مبني حول منتج واحد. العلامة لا تقطع القصة، والقصة لا تكتمل من دونها.",bo1:"الموجز",bo1p:"نبدأ من المنتج: المزايا التي يجب أن يتذكّرها المشتري، والجمهور الذي تريد العلامة الوصول إليه.",bo2:"مكتوب داخل الحبكة",bo2p:"كل ميزة تصبح نقطة تحوّل في القصة، وخريطة المزايا تُري العلامة كل حلقة وكل ظهور قبل الإنتاج.",bo3:"في كل حلقة",bo3p:"يظهر المنتج في كل حلقة، ويستحق لحظته، وينتهي في المشاهد التي يقتطعها الناس ويشاركونها.",boSb:"نجم بوب يختفي قبل حفله بتسعين دقيقة، وكل دليل داخل السيارة: الصوت الخاص بالسائق، وشاشة السقف، وإمالة الصف الثالث.",boSbK1:"حلقة تظهر فيها السيارة",boSbK2:"ميزة من السيارة في القصة",boMap:"شاهد خريطة الإدماج",boTd:"صانعة مشروبات لُفّقت لها تهمة تستعيد حياتها كوباً بعد كوب. كل علبة «ماي دبي» تُسقط حلقتها في الجرة، والجرة هي العدّ التنازلي.",boTdK1:"حلقات يظهر فيها المنتج",boTdK2:"نكهات داخل القصة",boRecallH:"المحتوى المؤسسي يبقى في الذاكرة",boRecall1:"المحتوى المؤسسي",boRecall2:"الإعلان قبل الفيديو",boMoneyH:"مموَّل قبل الإطلاق",boMoneyP:"تمويل العلامة يغطّي الإنتاج مقدّماً، ويضيف مصدر دخل إلى جانب العملات والإعلانات والاشتراك، ويمنح كل مسلسل شريكاً تسويقياً من اليوم الأول.",boSrc:"Nielsen Brand Effect، تذكّر المحتوى المؤسسي مقابل الإعلان قبل الفيديو (٢٠١٦). المسلسلان عرضان مقترحان، وليسا حملتين بتكليف.",tourOf:(a,b)=>`الخطوة ${a} من ${b}`,next:"التالي",prev:"السابق",finish:"إنهاء",endTour:"أنهِ الجولة",
 iEye:"للمستثمرين",iH:"صُمّمت لعادة الدقيقة الواحدة.",iP:"SceneCliff منصة بثّ للمسلسلات الدرامية القصيرة العمودية. المسلسلات التي تشاهدها هنا نماذج من الفورمات: أمثلة على النبرة والنوع والإيقاع ومستوى الإتقان الذي نبنيه. ونخطط لإطلاق المنصة بما بين ٧٠ و١٠٠ فورمات.",
 iKpiNote:"الأعمال في هذا العرض نماذج من المحتوى، وليست مكتبة الإطلاق الكاملة.",
 mEye:"السوق",mH:"الدراما المصغّرة صناعة بقيمة ٢٠ مليار دولار.",mP:"تقدّر Media Partners Asia إيرادات الدراما المصغّرة عالمياً بنحو ٢٠ مليار دولار في ٢٠٢٦، بنمو ٢٤٪. وخارج الصين تنمو التطبيقات المتخصصة أسرع، بنحو الثلث هذا العام، نحو ١١ مليار دولار في ٢٠٣١.",
@@ -794,7 +829,7 @@ let heroI=0,heroTimer=null;const HDUR=10000;
 function renderHome(){
   const cw=lastTouched();
   const fan=S.filter(s=>s.g.includes("fantasy")),thr=S.filter(s=>(s.g.includes("thriller")||s.g.includes("revenge"))&&s.eps.length);
-  const picks=["ss","sp","sl","eb","ow","td"].map(id=>by[id]);
+  const picks=["sb","ss","sp","sl","eb","td"].map(id=>by[id]);
   $("#v-home").innerHTML=`
   <div class="hero" id="hero" style="--hdur:${HDUR}ms">
     <div class="bg"><img id="hImg" alt=""><video id="hVidM" muted loop playsinline preload="metadata"></video></div>
@@ -812,6 +847,18 @@ function renderHome(){
   <section class="sec">${rowHead(t("startH"),t("startP"),"rS")}<div class="row wrap" id="rS">${S.map(s=>tile(s,`${L(s.genre)} · ${s.eps.length?`${s.eps.length} ${t("outNow")}`:t("trailer")}`)).join("")}</div></section>
   <section class="sec">${rowHead(t("scenesH"),t("scenesP"),"rT",`<button class="pill g" style="height:38px;padding:0 16px;font-size:14px" type="button" data-go="scenes">${t("openScenes")}</button>`)}<div class="row wrap" id="rT">${S.map(s=>`<button class="scn" type="button" data-play="${s.id}-0"><img src="${s.tposter}" alt="" loading="lazy"><span class="pl">${ic("play")}</span><span class="ct"><b>${esc(fullTitle(s))}</b><span>${esc(L(s.tag))}</span></span></button>`).join("")}</div></section>
   <section class="sec">${rowHead(t("picksH"),t("picksP"),"rP")}<div class="row wrap" id="rP">${picks.map((s,i)=>`<div class="rank"><span class="n" aria-hidden="true">${i+1}</span>${tile(s)}</div>`).join("")}</div></section>
+  <section class="brand io" id="brandSb">
+    <div class="art"><img src="i/sb-keyart.jpg" alt="" loading="lazy"></div>
+    <div class="tx">
+      <span class="eyebrow">${t("brandEye")} · Li Auto</span>
+      <h2>${t("sbBandH")}</h2>
+      <p>${t("sbBandP")}</p>
+      <div class="jar"><b>15/15</b><span>${t("sbJar")}</span></div>
+      <div class="feat5">${SBF.slice(0,5).map(pmCard).join("")}</div>
+      <div class="ctas" style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill w" type="button" data-play="sb-1">${ic("play")}${t("watchEp1")}</button><button class="pill g" type="button" data-series="sb">${t("details")}</button></div>
+      <p style="font-size:13px">${t("sbNote")}</p>
+    </div>
+  </section>
   <section class="brand io" id="brandBand">
     <div class="art"><img src="i/td-keyart.jpg" alt="" loading="lazy"></div>
     <div class="tx">
@@ -825,7 +872,7 @@ function renderHome(){
     </div>
   </section>
   <section class="sec">${rowHead(t("fantasyH"),lang==="ar"?"حلقات من عوالم السماء والتنانين والأهرامات.":"Episodes from sky kingdoms, dragons and pyramids.","rF")}<div class="row wrap" id="rF">${fan.flatMap(s=>s.eps.map(e=>epCard(s,e))).join("")}${fan.filter(s=>!s.eps.length).map(card).join("")}</div></section>
-  <section class="sec">${rowHead(t("thrillerH"),lang==="ar"?"حلقات من لندن ونيويورك ودبي.":"Episodes from London, New York and Dubai.","rR")}<div class="row wrap" id="rR">${thr.flatMap(s=>s.eps.map(e=>epCard(s,e))).join("")}</div></section>
+  <section class="sec">${rowHead(t("thrillerH"),lang==="ar"?"حلقات من لندن ونيويورك ودبي والرياض.":"Episodes from London, New York, Dubai and Riyadh.","rR")}<div class="row wrap" id="rR">${thr.flatMap(s=>s.eps.map(e=>epCard(s,e))).join("")}</div></section>
   <div class="wrap io"><div class="stat3"><div><b><bdi dir="ltr">70–100</bdi></b><span>${t("libOriginals")}</span></div><div><b><bdi dir="ltr">60–120</bdi></b><span>${t("libWritten")}</span></div><div><b><bdi dir="ltr">EN · AR</bdi></b><span>${t("libProduced")}</span></div><div><b>7</b><span>${t("libMinutes")}</span></div></div></div>
   ${footer()}`;
   heroShow(heroI,true);
@@ -877,7 +924,8 @@ function renderSeries(id){
     ${s.guide?`<h3 style="font-size:20px;margin:32px 0 14px">${t("episodeGuide")}</h3><div class="wr">${s.guide.map((g,i)=>`<div class="wi"><span class="no">${String(s.eps.length+i+1).padStart(2,"0")}</span><div><b>${esc(lang==="ar"?g[1]:g[0])}</b><p>${esc(lang==="ar"?g[3]:g[2])}</p></div></div>`).join("")}</div>`:""}
     ${more>0?`<div class="more"><div><b>${t("moreWritten",more)}</b><p>${t("moreWrittenP")}</p></div><button class="btn g sm" type="button" data-remind="${s.id}">${ic("bell")}${has("remind",s.id)?t("reminded"):t("remindMe")}</button></div>`:""}
   </section>
-  ${s.brand?`<section class="sec wrap io"><div class="sh"><div><h2>${t("cansH")}</h2><p>${t("brandNote")}</p></div></div><div class="cans" style="max-width:640px">${CANS.map(c=>`<button class="can" type="button" data-can="${c[0]}"><img src="i/td-can-${c[0]}.jpg" alt="" loading="lazy"><b>${c[1]}</b>${esc(L(c[2]))}</button>`).join("")}</div></section>`:""}
+  ${s.id==="sb"?`<section class="sec io" id="placeMap"><div class="sh wrap"><div><h2>${t("carH")}</h2><p>${t("carP")}</p></div></div><div class="row wrap">${SBF.map(pmCard).join("")}</div><p class="wrap" style="font-size:13px;color:var(--mut);margin-top:12px">${t("sbNote")}</p></section>`:""}
+  ${s.id==="td"?`<section class="sec wrap io"><div class="sh"><div><h2>${t("cansH")}</h2><p>${t("brandNote")}</p></div></div><div class="cans" style="max-width:640px">${CANS.map(c=>`<button class="can" type="button" data-can="${c[0]}"><img src="i/td-can-${c[0]}.jpg" alt="" loading="lazy"><b>${c[1]}</b>${esc(L(c[2]))}</button>`).join("")}</div></section>`:""}
   <section class="sec wrap"><div class="sh"><div><h2>${t("aboutSeries")}</h2></div></div>
     <div class="crew" style="margin-bottom:22px"><div><span class="av co">ME</span><b>${t("creatorV")}</b><span>${lang==="ar"?"فكرة · كتابة · إخراج":"Creator · Writer · Director"}</span></div><div><span class="av">AI</span><b>${lang==="ar"?"فنان الذكاء الاصطناعي":"AI Artist"}</b><span>${t("creatorV")}</span></div></div>
     <div class="about"><div><span>${t("creator")}</span><b>${t("creatorV")}</b></div><div><span>${t("format")}</span><b>${t("formatV",s.total,L(s.len))}</b></div><div><span>${t("status")}</span><b>${s.eps.length?t("statusV",s.eps.length,s.total):t("privateNote",s.private)}</b></div></div>
@@ -930,7 +978,7 @@ function renderInv(){
     <div><span class="eyebrow" style="color:rgba(255,255,255,.6)">${t("iEye")}</span><h1>${t("iH")}</h1><p>${t("iP")}</p>
       <div class="kpis"><div><b><bdi dir="ltr">70–100</bdi></b><span>${t("libOriginals")}</span></div><div><b><bdi dir="ltr">60–120</bdi></b><span>${t("libWritten")}</span></div><div><b><bdi dir="ltr">EN · AR</bdi></b><span>${t("libProduced")}</span></div><div><b>7</b><span>${t("libMinutes")}</span></div></div>
       <p style="font-size:13px;margin-top:18px;color:rgba(255,255,255,.5)">${t("iKpiNote")}</p></div>
-    <div class="wall">${[...S.map(s=>[s.id,s.poster]),["sp","p/sp-ep2.jpg"],["ss","p/ss-ep5.jpg"],["td","p/td-ep4.jpg"]].map(([id,src])=>`<button type="button" data-series="${id}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>
+    <div class="wall">${[...S.map(s=>[s.id,s.poster]),["sp","p/sp-ep2.jpg"],["ss","p/ss-ep5.jpg"]].map(([id,src])=>`<button type="button" data-series="${id}"><img src="${src}" alt="" loading="lazy"></button>`).join("")}</div>
   </section>
   <section class="band">
     <span class="eyebrow" style="color:var(--co)">${t("mEye")}</span><h2 style="margin-top:10px">${t("mH")}</h2><p class="lead mut">${t("mP")}</p>
@@ -960,6 +1008,19 @@ function renderInv(){
     <p class="lead mut">${t("bizP")}</p>
     <div class="cols3">${[["g1",[["rv1","tag"],["rv2","coin"]]],["g2",[["rv3","film"],["rv4","brand"],["rv5","bookmark"]]],["g3",[["rv6","globe"],["rv7","spark"]]]].map(([g,items])=>`<div class="panel" style="display:grid;gap:18px;align-content:start"><h3 style="font-size:22px">${t(g)}</h3>${items.map(([k,i])=>`<div style="display:flex;gap:14px;align-items:flex-start"><div class="ico" style="margin:0;flex:none">${ic(i)}</div><div><b style="display:block;font-size:16px">${t(k)}</b><p style="font-size:14px">${t(k+"p")}</p></div></div>`).join("")}</div>`).join("")}</div>
     <p class="src">${t("bizNote")}</p>
+  </section>
+  <section class="band" id="boBand">
+    <span class="eyebrow" style="color:var(--co)">${t("boEye")}</span><h2 style="margin-top:10px">${t("boH")}</h2><p class="lead mut">${t("boP")}</p>
+    <div class="cols3">${[["bo1","tag"],["bo2","film"],["bo3","brand"]].map(([k,i])=>`<div class="panel"><div class="ico">${ic(i)}</div><h3>${t(k)}</h3><p>${t(k+"p")}</p></div>`).join("")}</div>
+    <div class="bo">
+      <div class="case"><img src="i/sb-poster.jpg" alt="" loading="lazy"><div><small class="mut">Li Auto · Li L9</small><h3>${esc(L(by.sb.title))}</h3><p class="mut">${t("boSb")}</p><div class="k"><div><b>15/15</b><span>${t("boSbK1")}</span></div><div><b>12</b><span>${t("boSbK2")}</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn d sm" type="button" data-play="sb-1">${ic("play")}${t("watchEp1")}</button><button class="btn sm" style="background:#ebe7df;color:#111" type="button" data-series="sb">${t("boMap")}</button></div></div></div>
+      <div class="case"><img src="p/td-ep2.jpg" alt="" loading="lazy"><div><small class="mut">Mai Dubai</small><h3>${esc(L(by.td.title))}</h3><p class="mut">${t("boTd")}</p><div class="k"><div><b>10/10</b><span>${t("boTdK1")}</span></div><div><b>5</b><span>${t("boTdK2")}</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn d sm" type="button" data-play="td-1">${ic("play")}${t("watchEp1")}</button><button class="btn sm" style="background:#ebe7df;color:#111" type="button" data-series="td">${t("details")}</button></div></div></div>
+    </div>
+    <div class="recall">
+      <div class="panel"><h3>${t("boRecallH")}</h3><div class="bars" style="margin-top:14px">${[[t("boRecall1"),86,1],[t("boRecall2"),65]].map(([n,v,h])=>`<div class="br${h?" hi":""}"><span>${n}</span><span class="t"><i style="width:${v}%"></i></span><span class="v">${v}%</span></div>`).join("")}</div></div>
+      <div class="panel"><h3>${t("boMoneyH")}</h3><p>${t("boMoneyP")}</p></div>
+    </div>
+    <p class="src">${t("srcs")}: ${t("boSrc")}</p>
   </section>
   <section class="band">
     <span class="eyebrow" style="color:var(--co)">${t("libEye")}</span><h2 style="margin-top:10px">${t("libH")}</h2>
@@ -1099,7 +1160,7 @@ $("#rPrev").onclick=()=>step(-1);$("#rNext").onclick=()=>step(1);
 $("#rLike").onclick=()=>{if(!P.n)return;tog("liked",`${P.sid}-ep${P.n}`);railUI()};
 $("#rList").onclick=()=>{toast(tog("list",P.sid)?t("toastList"):t("toastUnlist"));railUI();sideUI()};
 $("#rShare").onclick=()=>share(P.sid);
-$("#plShop").onclick=()=>{vid.pause();sheet(`<h3>${t("shopH")}</h3><p>${t("shopP")}</p><div class="cans" style="max-width:none">${CANS.map(c=>`<button class="can" type="button" data-cart="1"><img src="i/td-can-${c[0]}.jpg" alt=""><b>${c[1]}</b>${esc(L(c[2]))}</button>`).join("")}</div><div class="row2"><button class="btn c" type="button" data-cart="1">${t("addCart")}</button><button class="btn g" type="button" data-close>${t("close")}</button></div>`)};
+$("#plShop").onclick=()=>{vid.pause();if(P.sid==="sb"){const f=SBF[Math.max(0,P.n-1)];return sheet(`<h3>${t("shopH")}</h3><p>${t("shopSb")}</p><div style="display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin:6px 0 4px"><img src="p/sb-ep${P.n}.jpg" alt="" style="width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:10px"><div><small style="color:var(--co);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px">${t("ep")} ${P.n} · Li L9</small><b style="display:block;font-size:18px;margin:4px 0">${esc(L(f[0]))}</b><p style="margin:0">${esc(L(f[1]))}</p></div></div><div class="row2"><button class="btn c" type="button" data-cart="2">${t("testDrive")}</button><button class="btn g" type="button" data-close>${t("close")}</button></div>`)}sheet(`<h3>${t("shopH")}</h3><p>${t("shopP")}</p><div class="cans" style="max-width:none">${CANS.map(c=>`<button class="can" type="button" data-cart="1"><img src="i/td-can-${c[0]}.jpg" alt=""><b>${c[1]}</b>${esc(L(c[2]))}</button>`).join("")}</div><div class="row2"><button class="btn c" type="button" data-cart="1">${t("addCart")}</button><button class="btn g" type="button" data-close>${t("close")}</button></div>`)};
 $("#rEps").onclick=()=>{const s=by[P.sid];sheet(`<h3>${esc(fullTitle(s))}</h3><div class="epsheet">${epRows(s)}</div><button class="btn g" type="button" data-close>${t("close")}</button>`)};
 {const sc=$("#scrub");const seek=x=>{const r=sc.getBoundingClientRect();let p=(x-r.left)/r.width;if(document.dir==="rtl")p=1-p;if(isFinite(vid.duration))vid.currentTime=Math.max(0,Math.min(1,p))*vid.duration};let drag=false;sc.addEventListener("pointerdown",e=>{drag=true;sc.setPointerCapture(e.pointerId);seek(e.clientX)});sc.addEventListener("pointermove",e=>{if(drag)seek(e.clientX)});sc.addEventListener("pointerup",()=>drag=false)}
 {let y0=null,x0=null;const sg=$("#stage");sg.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});sg.addEventListener("touchend",e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.4&&!e.target.closest(".ovl,.scrub"))step(dy<0?1:-1);y0=null},{passive:true})}
@@ -1133,6 +1194,8 @@ const TOUR=[
 ()=>{if(location.hash!=="#watch-ss-1")go("watch-ss-1");const j=()=>{if(isFinite(vid.duration))vid.currentTime=Math.max(0,vid.duration-3.5);play()};vid.readyState>=1?j():vid.addEventListener("loadedmetadata",j,{once:true})},
 ()=>{st.unl=st.unl.filter(x=>x!=="ss-ep4");st.pass=false;coinsUI();save();go("watch-ss-4")},
 ()=>go("scenes"),
+()=>{go("home");setTimeout(()=>$("#brandSb")?.scrollIntoView({behavior:"smooth",block:"center"}),120)},
+()=>{go("series-sb");setTimeout(()=>$("#placeMap")?.scrollIntoView({behavior:"smooth",block:"center"}),160)},
 ()=>go("watch-td-1"),
 ()=>go("investors")];
 function tourShow(i){if(!invm)setMode(true);document.body.classList.add("touring");tourI=i;const steps=T[lang].tour,[h,p]=steps[i];TOUR[i]();
@@ -1165,7 +1228,7 @@ document.addEventListener("click",e=>{
   if(d.genre){gsel=d.genre;$$(".filt button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.genre===gsel));return browseGrid()}
   if(d.remind){const on=tog("remind",d.remind);if(on)toast(t("toastRemind"));b.innerHTML=`${ic("bell")}${on?t("reminded"):t("remindMe")}`;return}
   if(d.can){st.jar=Math.min(10000,st.jar+1);save();const j=$("#jarN");if(j)j.textContent=String(st.jar).padStart(4,"0");b.classList.remove("pop");b.offsetWidth;b.classList.add("pop");return}
-  if(d.cart){closeSheet();toast(t("toastCart"));return}
+  if(d.cart){closeSheet();toast(d.cart==="2"?t("toastDrive"):t("toastCart"));return}
   if(d.share)return share(d.share);
   if(d.fmute!==undefined){st.muted=!st.muted;save();$$("#feed video").forEach(v=>v.muted=st.muted);$$("[data-fmute] use").forEach(u=>u.setAttribute("href",st.muted?"#mute":"#vol"));return}
   if(d.plan){planSel=d.plan;$$(".plan").forEach(x=>x.setAttribute("aria-pressed",x.dataset.plan===planSel));return}
